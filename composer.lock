@@ -5885,16 +5885,16 @@
         },
         {
             "name": "omnibridge/doctrine",
-            "version": "v4.0.0",
+            "version": "v4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/glitchr-omnisense/omnibridge-doctrine.git",
-                "reference": "f1307d316a70ef7a4dd94d013d32421e335c6b6d"
+                "reference": "620bd923b39652742e1dd2ed44a35d65425c5188"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/glitchr-omnisense/omnibridge-doctrine/zipball/f1307d316a70ef7a4dd94d013d32421e335c6b6d",
-                "reference": "f1307d316a70ef7a4dd94d013d32421e335c6b6d",
+                "url": "https://api.github.com/repos/glitchr-omnisense/omnibridge-doctrine/zipball/620bd923b39652742e1dd2ed44a35d65425c5188",
+                "reference": "620bd923b39652742e1dd2ed44a35d65425c5188",
                 "shasum": ""
             },
             "require": {
@@ -5902,7 +5902,7 @@
                 "doctrine/dbal": "^4.6",
                 "doctrine/orm": "^3.8",
                 "doctrine/orm-plugin-second-level-cache": "^1.0",
-                "omnisense/omnibridge": "^2.0",
+                "omnisense/omnibridge": "^2.1",
                 "php": ">=8.2",
                 "scienta/doctrine-json-functions": "~4.3",
                 "symfony/cache": "^7.0|^8.0"
@@ -5939,10 +5939,10 @@
             "description": "omnibase's persistence on Doctrine, and the storage glue of omnibase sites, framework-free: Doctrine reading the structure described outside of it (omnisense/omnibridge's schema), the naming strategy, the UTC date types, an entity manager built with them; behind the core's contracts, the compiler of the finder language, the statements of the backend-only queries and the mapping. It declares no repository: the core's repositories are the same on every persistence. The Doctrine classes a host's configuration names are declared under the core's own namespace.",
             "support": {
                 "issues": "https://github.com/glitchr-omnisense/omnibridge-doctrine/issues",
-                "source": "https://github.com/glitchr-omnisense/omnibridge-doctrine/tree/v4.0.0"
+                "source": "https://github.com/glitchr-omnisense/omnibridge-doctrine/tree/v4.0.1"
             },
-            "time": "2026-11-18T04:27:01+00:00",
-            "published-time": "2026-11-18T04:40:59+00:00"
+            "time": "2026-11-30T14:07:48+00:00",
+            "published-time": "2026-11-30T14:08:48+00:00"
         },
         {
             "name": "omnibridge/static",
@@ -6650,16 +6650,16 @@
         },
         {
             "name": "omnisense/omnibridge",
-            "version": "v2.0.1",
+            "version": "v2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/glitchr-omnisense/omnibridge.git",
-                "reference": "e01ad14dec2a8cc4bb084581273f35ef2a8534cd"
+                "reference": "aed38d3360a74579e5e592ae8b4d67ceef19c077"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/glitchr-omnisense/omnibridge/zipball/e01ad14dec2a8cc4bb084581273f35ef2a8534cd",
-                "reference": "e01ad14dec2a8cc4bb084581273f35ef2a8534cd",
+                "url": "https://api.github.com/repos/glitchr-omnisense/omnibridge/zipball/aed38d3360a74579e5e592ae8b4d67ceef19c077",
+                "reference": "aed38d3360a74579e5e592ae8b4d67ceef19c077",
                 "shasum": ""
             },
             "require": {
@@ -6709,10 +6709,10 @@
             ],
             "support": {
                 "issues": "https://github.com/glitchr-omnisense/omnibridge/issues",
-                "source": "https://github.com/glitchr-omnisense/omnibridge/tree/v2.0.1"
+                "source": "https://github.com/glitchr-omnisense/omnibridge/tree/v2.1.1"
             },
-            "time": "2026-11-16T08:20:24+00:00",
-            "published-time": "2026-11-16T08:20:53+00:00"
+            "time": "2026-11-30T14:06:55+00:00",
+            "published-time": "2026-11-30T14:07:59+00:00"
         },
         {
             "name": "omnisense/omnidocs",
