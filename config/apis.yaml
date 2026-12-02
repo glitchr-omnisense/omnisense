@@ -178,7 +178,7 @@ families:
     phrase: { en: 'Ask the public registers what they know.', fr: 'Demander aux registres publics ce qu’ils savent.' }
     capabilities: [companies, vat, domains, civil-records, health-professionals, statistics, trademarks]
     providers:
-      omnistate/insee: { name: INSEE (BDM, SDMX), capabilities: [statistics], status: available }
+      omnistate/insee: { name: "INSEE (BDM, SDMX)", capabilities: [statistics], status: available }
       omnistate/eurostat: { name: Eurostat, capabilities: [statistics], status: available }
       omnistate/ecb: { name: ECB Data Portal, capabilities: [statistics], status: available }
   omnilab:
@@ -467,7 +467,7 @@ families:
     providers:
       omnical/google: { name: Google Calendar, capabilities: [calendar-events, free-busy], access: oauth, status: available }
       omnical/microsoft: { name: Microsoft Graph calendar, capabilities: [calendar-events, free-busy], access: oauth, status: available }
-      omnical/caldav: { name: CalDAV (iCloud, Fastmail, Nextcloud…), capabilities: [calendar-events, free-busy], status: available }
+      omnical/caldav: { name: "CalDAV (iCloud, Fastmail, Nextcloud…)", capabilities: [calendar-events, free-busy], status: available }
       omnical/openholidays: { name: OpenHolidays API, capabilities: [holidays], status: available }
       omnical/nager: { name: Nager.Date, capabilities: [holidays], status: available }
   # omnicrawl (Marco, 2026-11-10): crawling services behind one contract, responsible by default.
