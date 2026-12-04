@@ -335,8 +335,8 @@ endif
 
 ## Stop services (and admin services if active)
 down:
-	@$(DOCKER_ADMIN) down --remove-orphans $(SERVICE) || \
-	 $(DOCKER_DEV)   down --remove-orphans $(SERVICE)
+	@$(DOCKER_ADMIN) --profile "*" down --remove-orphans $(SERVICE) || \
+	 $(DOCKER_DEV)   --profile "*" down --remove-orphans $(SERVICE)
 
 ## Restart services
 restart:
