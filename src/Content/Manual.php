@@ -21,6 +21,8 @@ final class Manual
         public readonly array $versions,
         /** The package's own website, when it has one (config/documentation.yaml's `website`). */
         public readonly ?string $website = null,
+        /** @var list<string> the names the package was published under before (`formerly`: omnibase/blog for omnipack/blog) */
+        public readonly array $formerly = [],
     ) {
     }
 

@@ -15,6 +15,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\Process\Process;
 use Symfony\Component\Yaml\Yaml;
 
 /** The catalogue's rules, without a kernel: a name's floor, a README's word, what a repository says, the files the importer writes. */
@@ -23,6 +24,8 @@ final class CatalogueTest extends TestCase
     public function testANamePutsAPackageOnItsFloor(): void
     {
         self::assertSame([Tier::Foundation, 'omnibase'], Tier::of('glitchr/omnibase'));
+        // The prepared structures: omnipack/<trade>, listed in the omnibase entry; omnibase/<trade>, their name before 2026-11-22, read the same.
+        self::assertSame([Tier::Component, 'omnibase'], Tier::of('omnipack/marketplace'));
         self::assertSame([Tier::Component, 'omnibase'], Tier::of('omnibase/marketplace'));
         self::assertSame([Tier::Family, 'omnitrade'], Tier::of('glitchr/omnitrade'));
         self::assertSame([Tier::Provider, 'omnitrade'], Tier::of('omnitrade/stripe'));
@@ -92,6 +95,56 @@ final class CatalogueTest extends TestCase
         self::assertSame('glitchr-studio/flowjs', $packages['@glitchr/flowjs']->repository);
         self::assertSame('glitchr-omnisense/omnilab', RepositoryScanner::repositoryOf('git@github.com:glitchr-omnisense/omnilab.git'));
         self::assertNull(RepositoryScanner::repositoryOf('git@gitlab.example.org:web/site.git'), 'off GitHub: not public, not listed');
+    }
+
+    public function testARenamedPackageIsListedUnderItsNewNameAndItsManualMovesWithIt(): void
+    {
+        $fs = new Filesystem();
+        $dir = sys_get_temp_dir().'/omnisense-rename-'.bin2hex(random_bytes(4));
+        $write = static function (string $path, array $composer) use ($fs, $dir): void {
+            $fs->dumpFile($dir.'/repos/'.$path.'/composer.json', json_encode($composer));
+        };
+        // The old working copies under omnibase/: the core, a structure under its former name, and a stale clone of a
+        // structure already renamed (the same name as the copy under omnipack/).
+        $write('omnibase/core', ['name' => 'omnisense/omnibase', 'support' => ['source' => 'https://github.com/glitchr-omnisense/omnibase']]);
+        $write('omnibase/blog', ['name' => 'omnibase/blog', 'support' => ['source' => 'https://github.com/glitchr-omnisense/omnibase-blog']]);
+        $write('omnibase/press', ['name' => 'omnipack/press', 'description' => 'A stale clone.', 'support' => ['source' => 'https://github.com/glitchr-omnisense/omnipack-press']]);
+        $write('omnipack/press', ['name' => 'omnipack/press', 'description' => 'The current copy.', 'support' => ['source' => 'https://github.com/glitchr-omnisense/omnipack-press']]);
+        // The structure under its new name, its former one a `replace`; a git working copy, so that its manual is pinned.
+        $write('omnipack/blog', ['name' => 'omnipack/blog', 'replace' => ['omnibase/blog' => 'self.version', 'symfony/polyfill-php83' => '*']]);
+        $fs->dumpFile($dir.'/repos/omnipack/blog/docs/index.md', "# Blog\n");
+        $blog = $dir.'/repos/omnipack/blog';
+        foreach ([['-c', 'init.defaultBranch=main', 'init', '--quiet'], ['add', '.'], ['-c', 'user.name=t', '-c', 'user.email=t@example.org', 'commit', '--quiet', '-m', 'x'], ['remote', 'add', 'origin', 'git@github.com:glitchr-omnisense/omnipack-blog.git'], ['update-ref', 'refs/remotes/origin/main', 'HEAD']] as $args) {
+            (new Process(['git', '-C', $blog, ...$args]))->mustRun();
+        }
+        $head = trim((new Process(['git', '-C', $blog, 'rev-parse', 'HEAD']))->mustRun()->getOutput());
+        // The manual as the last import wrote it, under the former key.
+        $old = ['ref' => str_repeat('1', 40), 'pinned' => 'tag', 'path' => 'docs/'];
+        $current = ['branch' => 'main', 'ref' => str_repeat('2', 40), 'pinned' => 'branch-head', 'path' => 'docs/', 'formerly' => ['main']];
+        $fs->dumpFile($dir.'/documentation.yaml', Yaml::dump(['packages' => ['omnibase-blog' => ['package' => 'omnibase/blog', 'repository' => 'glitchr-omnisense/omnibase-blog', 'default' => '2.x', 'versions' => ['2.x' => $current, '1.x' => $old]]]], 6, 2));
+        try {
+            $scanner = new RepositoryScanner($dir.'/repos');
+            $packages = $scanner->scan();
+            // The former name another package replaces is an old working copy: not listed. A package checked out twice:
+            // the copy in its vendor's folder.
+            self::assertSame(['omnipack/blog', 'omnipack/press', 'omnisense/omnibase'], array_keys($packages));
+            self::assertSame([Tier::Component, 'omnibase'], [$packages['omnipack/blog']->tier, $packages['omnipack/blog']->family]);
+            self::assertSame(['omnibase/blog', 'symfony/polyfill-php83'], $packages['omnipack/blog']->replaces);
+            self::assertSame(['The current copy.', 'omnipack/press'], [$packages['omnipack/press']->description, $packages['omnipack/press']->path]);
+
+            (new CatalogueImporter($scanner, $dir.'/catalog', $dir.'/documentation.yaml', $dir.'/translations'))->import();
+            self::assertSame(['omnipack/blog', 'omnipack/press', 'omnisense/omnibase'], array_keys(Yaml::parseFile($dir.'/catalog/omnibase.yaml')['packages']));
+            // Its manual under its new key, its series as they were (nothing pinned again), its former name listed.
+            $manuals = Yaml::parseFile($dir.'/documentation.yaml')['packages'];
+            self::assertSame(['omnipack-blog'], array_keys($manuals));
+            self::assertSame(['package' => 'omnipack/blog', 'formerly' => ['omnibase/blog'], 'repository' => 'glitchr-omnisense/omnipack-blog', 'default' => '2.x', 'versions' => ['2.x' => $current, '1.x' => $old]], $manuals['omnipack-blog']);
+            // Pinned, the series that follows its branch moves to its head.
+            (new CatalogueImporter($scanner, $dir.'/catalog', $dir.'/documentation.yaml', $dir.'/translations'))->import(pin: true);
+            $manual = Yaml::parseFile($dir.'/documentation.yaml')['packages']['omnipack-blog'];
+            self::assertSame([$head, ['omnibase/blog']], [$manual['versions']['2.x']['ref'], $manual['formerly']]);
+        } finally {
+            $fs->remove($dir);
+        }
     }
 
     public function testTheImporterWritesOneFilePerFamilyAndKeepsWhatAMaintainerWrote(): void

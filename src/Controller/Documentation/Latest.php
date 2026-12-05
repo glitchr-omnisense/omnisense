@@ -33,6 +33,8 @@ class Latest extends AbstractController
     #[Route(['en' => '/docs/{key}/latest', 'fr' => '/fr/docs/{key}/latest'], name: 'app_manual_latest', requirements: ['key' => ManualPages::KEY], methods: ['GET'], priority: 10)]
     public function __invoke(string $key): Response
     {
-        return $this->redirectToRoute('app_manual', ['key' => $key, 'series' => $this->pages->manual($key)->default], Response::HTTP_FOUND);
+        $manual = $this->pages->manual($key);
+
+        return $this->redirectToRoute('app_manual', ['key' => $manual->key, 'series' => $manual->default], Response::HTTP_FOUND);
     }
 }

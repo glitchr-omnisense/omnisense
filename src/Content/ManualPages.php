@@ -26,9 +26,10 @@ class ManualPages
     ) {
     }
 
+    /** The manual at a key, or the one a former key now is (Documentation::renamed(): its addresses redirect). */
     public function manual(string $key): Manual
     {
-        return $this->documentation->manual($key) ?? throw new NotFoundHttpException(sprintf('No manual "%s".', $key));
+        return $this->documentation->manual($key) ?? $this->documentation->renamed($key) ?? throw new NotFoundHttpException(sprintf('No manual "%s".', $key));
     }
 
     public function series(string $key, string $series): Manual

@@ -24,9 +24,10 @@ class Page extends AbstractController
     #[Route(['en' => '/docs/{key}/{series}/{path}', 'fr' => '/fr/docs/{key}/{series}/{path}'], name: 'app_manual_page', requirements: ['key' => ManualPages::KEY, 'series' => ManualPages::SERIES, 'path' => '[a-z0-9][a-z0-9/-]*'], methods: ['GET'])]
     public function __invoke(Request $request, string $key, string $series, string $path): Response
     {
-        // A page of a renamed series: straight to its part in the series it now is.
-        if (null !== $renamed = $this->pages->manual($key)->renamed($series)) {
-            return $this->__invoke($request, $key, $renamed, $path);
+        // A page under a former key (a renamed package) or of a renamed series: straight to its part where it now is.
+        $renamed = $this->pages->manual($key);
+        if ($renamed->key !== $key || null !== $renamed->renamed($series)) {
+            return $this->__invoke($request, $renamed->key, $renamed->renamed($series) ?? $series, $path);
         }
         $manual = $this->pages->series($key, $series);
         if (!\in_array($path, $this->documentation->formerAddresses($manual, $series), true)) {

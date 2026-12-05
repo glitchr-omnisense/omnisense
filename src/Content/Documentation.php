@@ -2,6 +2,7 @@
 
 namespace App\Content;
 
+use App\Catalogue\Package;
 use Omnidocs\Linking\RepositoryLinker;
 use Omnidocs\Markdown\MarkdownRenderer;
 use Omnidocs\Markdown\MarkdownSource;
@@ -76,9 +77,16 @@ class Documentation
                         $names[] = $former;
                     }
                 }
-                $this->manuals[(string) $key] = new Manual((string) $key, (string) $entry['package'], (string) $entry['repository'], (string) ($entry['default'] ?? array_key_first($versions)), $versions, isset($entry['website']) ? (string) $entry['website'] : null);
+                $this->manuals[(string) $key] = new Manual((string) $key, (string) $entry['package'], (string) $entry['repository'], (string) ($entry['default'] ?? array_key_first($versions)), $versions, isset($entry['website']) ? (string) $entry['website'] : null, array_values(array_map('strval', (array) ($entry['formerly'] ?? []))));
             }
             ksort($this->manuals);
+            foreach ($this->manuals as $manual) {
+                foreach ($manual->formerly as $former) {
+                    if (isset($this->manuals[Package::keyOf($former)])) {
+                        throw new \UnexpectedValueException(sprintf('config/documentation.yaml: %s was formerly "%s", whose key a manual still takes.', $manual->key, $former));
+                    }
+                }
+            }
         }
 
         return $this->manuals;
@@ -87,6 +95,20 @@ class Documentation
     public function manual(string $key): ?Manual
     {
         return $this->manuals()[$key] ?? null;
+    }
+
+    /** The manual a former key now is (`formerly`: omnibase-blog is omnipack-blog's): its addresses redirect to it. */
+    public function renamed(string $key): ?Manual
+    {
+        foreach ($this->manuals() as $manual) {
+            foreach ($manual->formerly as $former) {
+                if (Package::keyOf($former) === $key) {
+                    return $manual;
+                }
+            }
+        }
+
+        return null;
     }
 
     public function manualOf(string $package): ?Manual

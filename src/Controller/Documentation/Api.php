@@ -25,7 +25,8 @@ use Symfony\Component\Routing\Attribute\Route;
  * to its part of the one page, the visitor's #anchor carried over. /docs/<key>
  * and /docs/<key>/latest redirect to the default series. An older series is
  * published with a notice, out of search engines' indexes. A series' former
- * name (`formerly`) redirects each of its addresses to the series it now is.
+ * name (`formerly`) redirects each of its addresses to the series it now is,
+ * a renamed package's former key (omnibase-blog) each of its own to its new one.
  */
 class Api extends AbstractController
 {
@@ -38,8 +39,10 @@ class Api extends AbstractController
     #[Route(['en' => '/docs/{key}/{series}/api', 'fr' => '/fr/docs/{key}/{series}/api'], name: 'app_manual_api', requirements: ['key' => ManualPages::KEY, 'series' => ManualPages::SERIES], methods: ['GET'], priority: 5)]
     public function __invoke(Request $request, string $key, string $series): Response
     {
-        if (null !== $renamed = $this->pages->manual($key)->renamed($series)) {
-            return $this->redirectToRoute('app_manual_api', ['key' => $key, 'series' => $renamed, '_locale' => Locale::of($request)], Response::HTTP_MOVED_PERMANENTLY);
+        // A former key (a renamed package) or a former series name: the address it now is.
+        $renamed = $this->pages->manual($key);
+        if ($renamed->key !== $key || null !== $renamed->renamed($series)) {
+            return $this->redirectToRoute('app_manual_api', ['key' => $renamed->key, 'series' => $renamed->renamed($series) ?? $series, '_locale' => Locale::of($request)], Response::HTTP_MOVED_PERMANENTLY);
         }
         $manual = $this->pages->series($key, $series);
         $version = $this->documentation->api($manual, $series) ?? throw $this->createNotFoundException(sprintf('%s %s has no API reference.', $key, $series));

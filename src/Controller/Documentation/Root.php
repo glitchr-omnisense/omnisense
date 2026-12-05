@@ -21,7 +21,8 @@ use Symfony\Component\Routing\Attribute\Route;
  * to its part of the one page, the visitor's #anchor carried over. /docs/<key>
  * and /docs/<key>/latest redirect to the default series. An older series is
  * published with a notice, out of search engines' indexes. A series' former
- * name (`formerly`) redirects each of its addresses to the series it now is.
+ * name (`formerly`) redirects each of its addresses to the series it now is,
+ * a renamed package's former key (omnibase-blog) each of its own to its new one.
  */
 class Root extends AbstractController
 {
@@ -33,6 +34,8 @@ class Root extends AbstractController
     #[Route(['en' => '/docs/{key}', 'fr' => '/fr/docs/{key}'], name: 'app_manual_root', requirements: ['key' => ManualPages::KEY], methods: ['GET'])]
     public function __invoke(string $key): Response
     {
-        return $this->redirectToRoute('app_manual', ['key' => $key, 'series' => $this->pages->manual($key)->default], Response::HTTP_MOVED_PERMANENTLY);
+        $manual = $this->pages->manual($key);
+
+        return $this->redirectToRoute('app_manual', ['key' => $manual->key, 'series' => $manual->default], Response::HTTP_MOVED_PERMANENTLY);
     }
 }

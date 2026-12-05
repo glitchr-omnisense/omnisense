@@ -10,6 +10,7 @@ final class ScannedPackage
     /**
      * @param list<string> $keywords
      * @param list<string> $requires every name its composer.json or package.json requires
+     * @param list<string> $replaces the names its composer.json replaces (its former names: omnipack/blog replaces omnibase/blog)
      */
     public function __construct(
         public readonly string $name,
@@ -25,6 +26,7 @@ final class ScannedPackage
         public readonly ?string $readme,
         public readonly int $docPages,
         public readonly ?string $head = null,
+        public readonly array $replaces = [],
     ) {
     }
 }

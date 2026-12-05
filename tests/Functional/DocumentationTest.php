@@ -83,6 +83,22 @@ final class DocumentationTest extends SiteTestCase
         self::assertSame('/docs/omnitrade/1.x#installation', $this->client->getResponse()->headers->get('Location'), 'a page: straight to its part');
         $this->get('/docs/omnitrade/main/nothing', 404);
 
+        // A renamed package's former key (`formerly` at the manual's level: omniscient/omnitrade): each address its
+        // manual had redirects, for good, to the same under its key; its package page to the manual.
+        $this->get('/docs/omniscient-omnitrade', 301);
+        self::assertSame('/docs/omnitrade/1.x', $this->client->getResponse()->headers->get('Location'));
+        $this->get('/fr/docs/omniscient-omnitrade/0.9', 301);
+        self::assertSame('/fr/docs/omnitrade/0.9', $this->client->getResponse()->headers->get('Location'));
+        $this->get('/docs/omniscient-omnitrade/main', 301);
+        self::assertSame('/docs/omnitrade/1.x', $this->client->getResponse()->headers->get('Location'), 'a former series under a former key: one hop');
+        $this->get('/docs/omniscient-omnitrade/1.x/installation', 301);
+        self::assertSame('/docs/omnitrade/1.x#installation', $this->client->getResponse()->headers->get('Location'), 'a page: straight to its part');
+        $this->get('/docs/omniscient-omnitrade/latest', 302);
+        self::assertSame('/docs/omnitrade/1.x', $this->client->getResponse()->headers->get('Location'));
+        $this->get('/packages/omniscient/omnitrade', 301);
+        self::assertSame('/docs/omnitrade/1.x', $this->client->getResponse()->headers->get('Location'));
+        $this->get('/packages/omniscient/nothing', 404);
+
         $this->get('/docs/omnitrade/2.x', 404);
         $this->get('/docs/omnitrade/1.x/nothing', 404);
         $this->get('/docs/nothing/1.x', 404);

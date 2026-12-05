@@ -126,6 +126,11 @@ final class StaticExportTest extends KernelTestCase
         self::assertSame(['to' => '/docs/omnitrade/1.x', 'status' => 301], $redirects['/docs/omnitrade/main'] ?? null);
         self::assertSame(['to' => '/fr/docs/omnitrade/1.x', 'status' => 301], $redirects['/fr/docs/omnitrade/main'] ?? null);
         self::assertSame(['to' => '/docs/omnitrade/1.x#installation', 'status' => 301], $redirects['/docs/omnitrade/main/installation'] ?? null);
+        // A renamed package's former key and name (`formerly` at the manual's level): the same, towards its manual.
+        self::assertSame(['to' => '/docs/omnitrade/1.x', 'status' => 301], $redirects['/docs/omniscient-omnitrade'] ?? null);
+        self::assertSame(['to' => '/fr/docs/omnitrade/0.9', 'status' => 301], $redirects['/fr/docs/omniscient-omnitrade/0.9'] ?? null);
+        self::assertSame(['to' => '/docs/omnitrade/1.x#installation', 'status' => 301], $redirects['/docs/omniscient-omnitrade/1.x/installation'] ?? null);
+        self::assertSame(['to' => '/docs/omnitrade/1.x', 'status' => 301], $redirects['/packages/omniscient/omnitrade'] ?? null);
     }
 
     private function site(): \Omnibridge\Static\Site

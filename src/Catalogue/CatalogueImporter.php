@@ -102,6 +102,17 @@ class CatalogueImporter
                 $report['released'] += null !== $version ? 1 : 0;
                 [$verification, $note] = null !== $package->readme ? Verification::read($package->readme) : [Verification::Unstated, null];
                 $key = Package::keyOf($name);
+                // A package renamed, its old name a `replace` (omnibase/blog, now omnipack/blog): its manual moves to
+                // its new key with its series, and lists the old name (`formerly`), whose addresses redirect to it.
+                if (!isset($documentation[$key])) {
+                    foreach ($package->replaces as $former) {
+                        $previous = $documentation[Package::keyOf($former)] ?? null;
+                        if (\is_array($previous) && $former === ($previous['package'] ?? null)) {
+                            $documentation[$key] = ['package' => $name, 'formerly' => array_values(array_unique([...(array) ($previous['formerly'] ?? []), $former]))] + $previous;
+                            break;
+                        }
+                    }
+                }
                 $fromDocs = $package->docPages > 0 && null !== $package->head;
                 // A manual written by hand in config/documentation.yaml for a package without a docs/ folder (its
                 // README and changelog, `path: ''`): kept as it is, never moved by --pin.
@@ -160,7 +171,9 @@ class CatalogueImporter
             # A series is named after its branch, or by hand after its releases (2.x on
             # main): the import moves the one that follows the package's branch. A series
             # renamed so lists its former names, `formerly: [main]`: their addresses
-            # redirect, page by page, to it.
+            # redirect, page by page, to it. A package renamed lists its former names too
+            # (`formerly: [omnibase/blog]`, from its composer.json's `replace` when the
+            # import moved its manual): the addresses under its former key redirect to it.
             # A series kept for history keeps its ref: add it by hand, with its tag or commit,
             # without a branch when its branch now carries a later series.
             # A package without a docs/ folder can have its manual added by hand, `path: ''`:
@@ -200,6 +213,8 @@ class CatalogueImporter
 
         return array_filter([
             'package' => $name,
+            // The names the package was published under before (its manual's former addresses redirect to it).
+            'formerly' => $existing['formerly'] ?? null,
             'repository' => $package->repository,
             // The package's own website, written by hand: kept.
             'website' => $existing['website'] ?? null,

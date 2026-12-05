@@ -3,6 +3,7 @@
 namespace App\Controller\Catalogue;
 
 use App\Catalogue\Catalogue;
+use App\Catalogue\Package as PackageEntry;
 use App\Content\Documentation;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,7 +24,10 @@ class Package extends AbstractController
         // A JavaScript library (@glitchr/flowjs) is at /packages/glitchr/flowjs.
         $package = $this->catalogue->find($vendor.'/'.$name) ?? $this->catalogue->find('@'.$vendor.'/'.$name);
         if (null === $package) {
-            throw $this->createNotFoundException(sprintf('No package "%s/%s".', $vendor, $name));
+            // A package's former name (omnibase/blog, now omnipack/blog): to the manual of the package it now is.
+            $manual = $this->documentation->renamed(PackageEntry::keyOf($vendor.'/'.$name)) ?? throw $this->createNotFoundException(sprintf('No package "%s/%s".', $vendor, $name));
+
+            return $this->redirectToRoute('app_manual', ['key' => $manual->key, 'series' => $manual->default], Response::HTTP_MOVED_PERMANENTLY);
         }
         $manual = $this->documentation->manualOf($package->getName());
         if (null !== $manual) {

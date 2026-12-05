@@ -58,8 +58,15 @@ class RepositoryScanner
         $packages = [];
         foreach ($dirs as $dir) {
             $package = is_dir($dir) ? $this->read($dir, $root) : null;
-            if (null !== $package && !isset($packages[$package->name])) {
+            // A package checked out twice: the copy in its vendor's folder (omnipack/blog under omnipack/), else the first.
+            if (null !== $package && (!isset($packages[$package->name]) || str_starts_with($package->path, explode('/', ltrim($package->name, '@'))[0].'/'))) {
                 $packages[$package->name] = $package;
+            }
+        }
+        // A former name another package replaces (omnibase/blog, now omnipack/blog): an old working copy, not listed.
+        foreach ($packages as $package) {
+            foreach ($package->replaces as $former) {
+                unset($packages[$former]);
             }
         }
         ksort($packages);
@@ -101,6 +108,7 @@ class RepositoryScanner
             docPages: self::countPages($dir.'/docs'),
             // The published head: what the remote branch was last seen at, never an unpushed local commit.
             head: null !== $branch ? self::git($dir, 'rev-parse', '--verify', '--quiet', 'refs/remotes/origin/'.$branch) : null,
+            replaces: array_map('strval', array_keys((array) ($json['replace'] ?? []))),
         );
     }
 

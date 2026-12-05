@@ -1,6 +1,8 @@
 packages:
   omnitrade:
     package: omnisense/omnitrade
+    # The name it was published under before: the addresses under its former key redirect here.
+    formerly: [omniscient/omnitrade]
     repository: glitchr-omnisense/omnitrade
     default: '1.x'
     versions:

@@ -26,6 +26,7 @@
 
 use App\Catalogue\Catalogue;
 use App\Catalogue\Compatibility;
+use App\Catalogue\Package;
 use App\Content\Documentation;
 use App\Content\Guides;
 use App\Content\News;
@@ -136,7 +137,8 @@ return static function (array $host): Site {
     // pinned commit) and the commit app:docs:fetch recorded, its package's family file (the package's entry, the
     // family's own package and members its header and side list print) and its row of the compatibility data.
     $manualInputs = static function (mixed $key) use ($documentation, $catalogue, $compatibility, $value): ?array {
-        $manual = is_string($key) ? $documentation->manual($key) : null;
+        // A former key (a renamed package): the manual it now is.
+        $manual = is_string($key) ? $documentation->manual($key) ?? $documentation->renamed($key) : null;
         if (null === $manual) {
             return null;
         }
@@ -288,6 +290,34 @@ return static function (array $host): Site {
 
         return $rows;
     };
+    // A renamed package's former names (config/documentation.yaml's manual-level `formerly`: omnibase/blog for
+    // omnipack/blog): each address its manual and its package page had, a redirection to the manual it now is.
+    $moved = static function (string $route) use ($documentation): array {
+        $rows = [];
+        foreach ($documentation->manuals() as $manual) {
+            foreach ($manual->formerly as $name) {
+                $key = Package::keyOf($name);
+                [$vendor, $short] = explode('/', $name, 2);
+                $rows = [...$rows, ...match ($route) {
+                    'app_package' => [['vendor' => $vendor, 'name' => $short]],
+                    'app_manual_root', 'app_manual_latest' => [['key' => $key]],
+                    default => [],
+                }];
+                foreach ($manual->versions as $series => $source) {
+                    foreach ([(string) $series, ...$source['formerly']] as $published) {
+                        $rows = [...$rows, ...match ($route) {
+                            'app_manual' => [['key' => $key, 'series' => $published]],
+                            'app_manual_page' => array_map(static fn (string $path): array => ['key' => $key, 'series' => $published, 'path' => $path], $documentation->formerAddresses($manual, (string) $series)),
+                            'app_manual_api' => null !== $documentation->api($manual, (string) $series) ? [['key' => $key, 'series' => $published]] : [],
+                            default => [],
+                        }];
+                    }
+                }
+            }
+        }
+
+        return $rows;
+    };
     $keys = static fn (): array => array_map(static fn ($m): array => ['key' => $m->key], array_values($documentation->manuals()));
     $slugs = static fn (array $slugs): array => array_map(static fn (string $slug): array => ['slug' => $slug], $slugs);
 
@@ -336,6 +366,20 @@ return static function (array $host): Site {
                 'app_manual_api' => static fn (): array => $renamed('app_manual_api'),
             ],
             include: ['app_manual', 'app_manual.*', 'app_manual_page', 'app_manual_page.*', 'app_manual_api', 'app_manual_api.*'],
+            noSitemap: ['*'],
+        ))
+        // A renamed package's former addresses: redirections, out of the sitemap.
+        ->provide(new RouteCollectionProvider(
+            $routes,
+            parameters: [
+                'app_package' => static fn (): array => $moved('app_package'),
+                'app_manual_root' => static fn (): array => $moved('app_manual_root'),
+                'app_manual_latest' => static fn (): array => $moved('app_manual_latest'),
+                'app_manual' => static fn (): array => $moved('app_manual'),
+                'app_manual_page' => static fn (): array => $moved('app_manual_page'),
+                'app_manual_api' => static fn (): array => $moved('app_manual_api'),
+            ],
+            include: ['app_package', 'app_package.*', 'app_manual_root', 'app_manual_root.*', 'app_manual_latest', 'app_manual_latest.*', 'app_manual', 'app_manual.*', 'app_manual_page', 'app_manual_page.*', 'app_manual_api', 'app_manual_api.*'],
             noSitemap: ['*'],
         ))
         ->renderWith($renderer)
