@@ -13,44 +13,6 @@ text:
   en: 'omnisense/omnibase is the core of the sites: accounts and security, back office, translations, pictures, forms, screens - framework-free, run under Symfony or Laravel through omnibridge, stored through Doctrine or Eloquent. The prepared structures omnipack/<trade> assemble a trade on it in advance; they are Symfony bundles today, and optional: nothing in the core or the families depends on them.'
   fr: 'omnisense/omnibase est le cœur des sites : comptes et sécurité, back-office, traductions, images, formulaires, écrans — sans cadre, il tourne sous Symfony ou Laravel par omnibridge, stocké par Doctrine ou Eloquent. Les structures préparées omnipack/<métier> y assemblent un métier à l’avance ; ce sont aujourd’hui des bundles Symfony, facultatifs : rien dans le cœur ni dans les familles n’en dépend.'
 packages:
-  omnibase/lawyer:
-    kind: structure
-    description: "The lawyers' regime on omnibase/office: a law firm's site within article 10 of the RIN - the domain name checked (10.5), specialisations from the certified list only and three dominant fields at most (10.2), wording checked against comparison, the fees and the mandatory fee agreement (11.1, 11.2), the consumer mediator of the profession, the memo of what is declared to the Ordre; fields of practice, the client's space on the encrypted vault, professional secrecy in who reads a document; the hook for paying fees online."
-    license: MIT
-    keywords:
-      - symfony
-      - omnibase
-      - avocat
-      - lawyer
-      - "cabinet d'avocat"
-      - RIN
-      - compliance
-      - déontologie
-    repository: glitchr-forge/omnibase-lawyer
-    branch: main
-    requires:
-      - omnibridge/symfony
-    verification: unstated
-    docs: true
-  omnibase/notary:
-    kind: structure
-    description: "The notarial regime on omnibase/office: a notary's office site within its professional rules - the regulated tariff and the discounts displayed, the consumer mediator of the notariat, e-mail addresses ending in notaires.fr, the declaration to the chamber, wording checked against comparison, no online payment; fields of practice, the client's space on the encrypted vault, and who of the office reads a document."
-    license: MIT
-    keywords:
-      - symfony
-      - omnibase
-      - notaire
-      - notary
-      - 'office notarial'
-      - compliance
-      - déontologie
-    repository: glitchr-forge/omnibase-notary
-    branch: main
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
   omnipack/admin:
     kind: structure
     description: 'Administration backoffice for base-bundle: dynamic CRUD, dashboard, menus and field-based form generation'

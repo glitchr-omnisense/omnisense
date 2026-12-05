@@ -169,26 +169,6 @@ packages:
         ref: 29048ba3890ab08d9264791d9d3d78fcb6ed5b20
         pinned: branch-head
         path: docs/
-  omnibase-lawyer:
-    package: omnibase/lawyer
-    repository: glitchr-forge/omnibase-lawyer
-    default: main
-    versions:
-      main:
-        branch: main
-        ref: abd1ac17af6d13ef0ec1e93e1df2b929a7bafe9e
-        pinned: branch-head
-        path: docs/
-  omnibase-notary:
-    package: omnibase/notary
-    repository: glitchr-forge/omnibase-notary
-    default: main
-    versions:
-      main:
-        branch: main
-        ref: a8f661ba1e782b8a55fb1aaed9163d10b629fa0c
-        pinned: branch-head
-        path: docs/
   omnibill:
     package: omnisense/omnibill
     repository: glitchr-omnisense/omnibill

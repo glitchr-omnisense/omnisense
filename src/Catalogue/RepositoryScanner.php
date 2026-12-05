@@ -28,6 +28,9 @@ class RepositoryScanner
      */
     public const EXAMPLES = ['omnimap/example'];
 
+    /** Structures retired for another (omnipack/legal took both over): their archived working copies are no packages any more. */
+    public const RETIRED = ['omnibase/lawyer', 'omnibase/notary'];
+
     public function __construct(
         #[Autowire('%app.catalogue.repos_dir%')] private readonly string $reposDir,
     ) {
@@ -79,7 +82,7 @@ class RepositoryScanner
         $json = self::json($dir.'/composer.json') ?: self::json($dir.'/package.json');
         $name = \is_string($json['name'] ?? null) ? $json['name'] : null;
         // A "project" is an application or a development workspace, not a package.
-        if (null === $name || 'project' === ($json['type'] ?? null) || \in_array($name, self::EXAMPLES, true) || null === $floor = Tier::of($name)) {
+        if (null === $name || 'project' === ($json['type'] ?? null) || \in_array($name, self::EXAMPLES, true) || \in_array($name, self::RETIRED, true) || null === $floor = Tier::of($name)) {
             return null;
         }
         [$tier, $family] = $floor;

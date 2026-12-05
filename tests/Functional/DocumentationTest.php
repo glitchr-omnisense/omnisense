@@ -153,8 +153,8 @@ final class DocumentationTest extends SiteTestCase
         self::assertSame(['7.x', '5.x', '4.x', '3.x'], array_map('strval', array_keys($manuals['omnibase']['versions'])), 'omnibase\'s series with a docs/ folder');
         self::assertSame('7.x', $manuals['omnibase']['default']);
         // A bundle released from main: 2.x follows it, 1.x is read at its last release.
-        self::assertSame(['branch' => 'main', 'pinned' => 'branch-head'], array_intersect_key($manuals['omnibase-admin']['versions']['2.x'], ['branch' => 0, 'pinned' => 0]));
-        self::assertSame('tag', $manuals['omnibase-admin']['versions']['1.x']['pinned']);
-        self::assertSame('2.x', $manuals['omnibase-admin']['default']);
+        self::assertSame(['branch' => 'main', 'pinned' => 'branch-head'], array_intersect_key($manuals['omnipack-admin']['versions']['2.x'], ['branch' => 0, 'pinned' => 0]));
+        self::assertSame('tag', $manuals['omnipack-admin']['versions']['1.x']['pinned']);
+        self::assertSame('2.x', $manuals['omnipack-admin']['default']);
     }
 }
