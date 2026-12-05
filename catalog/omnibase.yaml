@@ -10,8 +10,8 @@ phrase:
   en: 'The core of the sites, and optional ready-made structures.'
   fr: 'Le cœur des sites, et des structures toutes prêtes, facultatives.'
 text:
-  en: 'omnisense/omnibase is the core of the sites: accounts and security, back office, translations, pictures, forms, screens - framework-free since 4.0, run under Symfony or Laravel through omnibridge. The prepared structures omnibase/<trade> assemble a trade on it in advance; they are optional: nothing in the core or the families depends on them.'
-  fr: 'omnisense/omnibase est le cœur des sites : comptes et sécurité, back-office, traductions, images, formulaires, écrans — sans cadre depuis la 4.0, il tourne sous Symfony ou Laravel par omnibridge. Les structures préparées omnibase/<métier> y assemblent un métier à l’avance ; elles sont facultatives : rien dans le cœur ni dans les familles n’en dépend.'
+  en: 'omnisense/omnibase is the core of the sites: accounts and security, back office, translations, pictures, forms, screens - framework-free, run under Symfony or Laravel through omnibridge, stored through Doctrine or Eloquent. The prepared structures omnipack/<trade> assemble a trade on it in advance; they are Symfony bundles today, and optional: nothing in the core or the families depends on them.'
+  fr: 'omnisense/omnibase est le cœur des sites : comptes et sécurité, back-office, traductions, images, formulaires, écrans — sans cadre, il tourne sous Symfony ou Laravel par omnibridge, stocké par Doctrine ou Eloquent. Les structures préparées omnipack/<métier> y assemblent un métier à l’avance ; ce sont aujourd’hui des bundles Symfony, facultatifs : rien dans le cœur ni dans les familles n’en dépend.'
 packages:
   omnibase/admin:
     kind: structure

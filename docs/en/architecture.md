@@ -39,6 +39,7 @@ that no framework class is loaded.
 | `omnibridge/symfony` | the core's contracts on Symfony's services, the bundle, the console commands |
 | `omnibridge/laravel` | the same contracts on Laravel's container, its routes from the same actions |
 | `omnibridge/doctrine` | the storage, with Doctrine ORM (independent of either framework) |
+| `omnibridge/eloquent` | the storage, with Eloquent, behind the same repositories and the same entities (under Symfony as under Laravel) |
 | `omnibridge/twig` | server-side rendering with Twig |
 | `omnibridge/react` | the same screens as React components' props |
 | `omnibridge/composer` | the installation: the stubs and the core's declared patches |

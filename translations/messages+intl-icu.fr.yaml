@@ -58,11 +58,12 @@ home:
   tags_label: Les familles, une étiquette chacune
   bridges_eyebrow: omnibridge
   bridges_title: Un pont par cadre, pas un par structure
-  bridges_lead: 'Le cœur ne connaît aucun cadre : un pont le relie à Symfony, à Laravel, à Doctrine, à Twig, à React — une colle générique qui ne connaît aucune structure. Un autre cadre, c’est un pont de plus, pas la réécriture de chaque structure.'
+  bridges_lead: 'Le cœur ne connaît aucun cadre : un pont le relie à Symfony, à Laravel, à Doctrine, à Eloquent, à Twig, à React — une colle générique qui ne connaît aucune structure. Un autre cadre, c’est un pont de plus, pas la réécriture de chaque structure. Les structures toutes prêtes sont aujourd’hui des bundles Symfony.'
   bridge_found: Au catalogue
   bridge_planned: Prévu
   bridge_symfony: Conteneur, routage, formulaires, sécurité.
-  bridge_doctrine: 'Le stockage : Doctrine tient seul.'
+  bridge_doctrine: 'Le stockage : Doctrine ou Eloquent, derrière les mêmes dépôts.'
+  bridge_eloquent: 'Le stockage : Eloquent, sous Symfony comme sous Laravel.'
   bridge_twig: 'Le rendu : Twig tient seul.'
   bridge_composer: 'L’installation : les stubs et les retouches déclarées du cœur.'
   bridge_laravel: Les contrats du cœur sur le conteneur de Laravel.
@@ -84,7 +85,7 @@ floors:
   component:
     name: Structures préparées
     one: Structure préparée
-    pattern: omnibase/<métier>
+    pattern: omnipack/<métier>
     text: 'Une structure toute prête pour un métier — entités, écrans, back-office, traductions, données de démonstration — déjà assemblée sur le socle. Facultative : la prendre pour aller vite, ou écrire la sienne sur le socle et les familles.'
   family:
     name: Familles
@@ -232,12 +233,12 @@ compat:
   families_title: Les familles tournent en PHP nu
   families_text: 'Le cœur d’une famille <code>omni*</code> ne requiert ni Symfony, ni Doctrine, ni Twig : seulement des bibliothèques autonomes. Son registre se monte à la main, dans un script, une application Laravel ou Symfony. Le pont Symfony est dans le paquet, sous <code>Bridge/Symfony</code>, et rien n’en est chargé ailleurs.'
   families_proof: 'La preuve : chaque famille a un test sans cadre (<code>Tests/BareTest.php</code>) qui monte son registre à la main et vérifie qu’aucune classe d’un cadre n’est chargée.'
-  omnibase_title: omnibase 4 tourne par ses ponts
-  omnibase_text: '<code>omnisense/omnibase</code> 4.x ne requiert que sa fondation, sans cadre : Symfony vient par <code>omnibridge/symfony</code>, Laravel par <code>omnibridge/laravel</code>, le stockage et le rendu par <code>omnibridge/doctrine</code> et <code>omnibridge/twig</code>.'
+  omnibase_title: omnibase 7 tourne par ses ponts
+  omnibase_text: '<code>omnisense/omnibase</code> 7.x ne requiert que sa fondation, sans cadre : Symfony vient par <code>omnibridge/symfony</code>, Laravel par <code>omnibridge/laravel</code>, le stockage par <code>omnibridge/doctrine</code> ou <code>omnibridge/eloquent</code>, le rendu par <code>omnibridge/twig</code>.'
   agnostic_title: Les structures préparées suivent
-  agnostic_text: 'Les structures préparées <code>omnibase/*</code> sont aujourd’hui des bundles Symfony sur le cœur ; chacune passe son métier à la racine de son paquet (objets, règles, contrats) quand elle est reprise, ses parts de cadre dans des ponts. La colle générique, qui ne connaît aucune structure :'
+  agnostic_text: 'Les structures préparées <code>omnipack/*</code> sont aujourd’hui des bundles Symfony sur le cœur : sous Laravel, un site a le cœur et ses propres pages, pas encore ces structures. Chacune passe son métier à la racine de son paquet (objets, règles, contrats) quand elle est reprise, ses parts de cadre dans des ponts. La colle générique, qui ne connaît aucune structure :'
   bridge_symfony: conteneur, routage, formulaires, sécurité
-  bridge_doctrine: le stockage (Doctrine est autonome)
+  bridge_doctrine: le stockage, Doctrine ou Eloquent derrière les mêmes dépôts
   bridge_twig: le rendu (Twig est autonome)
   bridge_composer: 'l’installation : les stubs et les retouches déclarées du cœur'
   bridge_laravel: les contrats du cœur sur le conteneur de Laravel
@@ -248,7 +249,7 @@ structures:
   eyebrow: Les structures préparées
   title: Une structure toute prête, si elle fait gagner du temps
   count: '{count, plural, one {structure} other {structures}}'
-  note: Rien dans le socle ni dans les familles n’en dépend. Symfony aujourd’hui, comme le cœur ; toutes se trouvent dans la recherche des paquets.
+  note: Rien dans le socle ni dans les familles n’en dépend. Symfony aujourd’hui ; le cœur lui-même tourne aussi sous Laravel. Toutes se trouvent dans la recherche des paquets.
   optional_note: 'Structure préparée, facultative : rien dans le socle ni dans les familles n’en dépend.'
 install:
   family: Famille

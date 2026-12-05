@@ -32,8 +32,8 @@ n'est chargée.
 
 ## Le cœur tourne sous Symfony et sous Laravel
 
-Depuis la 4.0, `omnisense/omnibase` ne requiert que sa fondation, sans
-cadre. Le cadre vient par un pont :
+`omnisense/omnibase` (7.x) ne requiert que sa fondation, sans cadre. Le
+cadre vient par un pont :
 
 - **Symfony** : `omnibridge/symfony` apporte les paquets du cadre et
   inscrit les contrats du cœur sur les services de Symfony ; le bundle du
@@ -41,10 +41,21 @@ cadre. Le cadre vient par un pont :
 - **Laravel** : `omnibridge/laravel` fait de même sur le conteneur de
   Laravel, et lit les routes de l'application dans les mêmes actions
   (`#[Route]`).
-- **Doctrine** et **Twig** sont des ponts à part (`omnibridge/doctrine`,
-  `omnibridge/twig`) : ni l'un ni l'autre n'est une part de Symfony.
+- **Doctrine**, **Eloquent** et **Twig** sont des ponts à part
+  (`omnibridge/doctrine`, `omnibridge/eloquent`, `omnibridge/twig`) : aucun
+  n'est une part de Symfony. Doctrine et Eloquent stockent les mêmes entités
+  en PHP nu, derrière les mêmes dépôts.
 
-Les structures préparées `omnibase/*` sont, aujourd'hui, des bundles
+Sous Laravel, aujourd'hui : les contrats du cœur, les pages propres d'une
+application écrites en actions avec `#[Route]` (GET et HEAD ; l'envoi du
+formulaire d'une action partagée revient encore à l'hôte Symfony), le rendu
+Twig, les traductions, la connexion, 46 des 56 sortes de champs de
+formulaire (sauf : code, money, forex, stock, route, emoji, quadrant,
+cropper, discriminator, custom), les routes des médias et les commandes
+artisan.
+
+Ce qui reste sous Symfony : les structures préparées `omnipack/*`, le
+back-office (`omnipack/admin`) compris. Ce sont, aujourd'hui, des bundles
 Symfony sur le cœur ; chacune passe son métier à la racine de son paquet
 quand elle est reprise.
 

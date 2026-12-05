@@ -32,18 +32,28 @@ framework class is loaded.
 
 ## The core runs under Symfony and Laravel
 
-Since 4.0, `omnisense/omnibase` requires only its framework-free
-foundation. The framework comes through a bridge:
+`omnisense/omnibase` (7.x) requires only its framework-free foundation.
+The framework comes through a bridge:
 
 - **Symfony**: `omnibridge/symfony` brings the framework packages and
   registers the core's contracts on Symfony's services; the core's bundle
   refuses to start without it.
 - **Laravel**: `omnibridge/laravel` does the same on Laravel's container,
   and reads the application's routes from the same actions (`#[Route]`).
-- **Doctrine** and **Twig** are bridges of their own (`omnibridge/doctrine`,
-  `omnibridge/twig`): neither is a part of Symfony.
+- **Doctrine**, **Eloquent** and **Twig** are bridges of their own
+  (`omnibridge/doctrine`, `omnibridge/eloquent`, `omnibridge/twig`): none is
+  a part of Symfony. Doctrine and Eloquent store the same plain PHP entities
+  behind the same repositories.
 
-The prepared structures `omnibase/*` are, today, Symfony bundles on the
+Under Laravel, today: the core's contracts, an application's own pages
+written as actions with `#[Route]` (GET and HEAD; posting a shared action's
+form is still the Symfony host's), Twig rendering, translations, sign-in,
+46 of the 56 form kinds (not: code, money, forex, stock, route, emoji,
+quadrant, cropper, discriminator, custom), the media routes and the artisan
+commands.
+
+What stays under Symfony: the prepared structures `omnipack/*`, the back
+office (`omnipack/admin`) included. They are, today, Symfony bundles on the
 core; each moves its trade to its package's root as it is reworked.
 
 ## Static hosting

@@ -30,9 +30,9 @@ The release lines today:
 | `omnisense/contracts` | 1.0.0 |
 | the families' own packages (`omnisense/omni<domain>`) | 1.0.x; `omnisense/omnibus` 2.0.0, `omnisense/omnitrade` 1.1.1, `omnisense/omnisign` 1.2.1, `omnisense/omnibill` 1.3.0 |
 | the providers (`omni<domain>/<service>`) | 1.0.x; the carriers of `omnibus/*` 2.0.0 |
-| the bridges | `omnisense/omnibridge` 1.0.1, `omnibridge/symfony` 1.1.1, `omnibridge/laravel` 1.1.0, `omnibridge/static` 1.1.0, `omnibridge/composer`, `twig`, `eloquent` and `react` 1.0.0, `omnibridge/doctrine` 1.0.1 |
-| the core | `omnisense/omnibase` 5.1.1 |
-| the prepared structures (`omnibase/*`) | 1.0.x; `omnibase/docs` 2.0.0 |
+| the bridges | `omnisense/omnibridge` 2.1.1, `omnibridge/symfony` 3.5.0, `omnibridge/laravel` 2.6.0, `omnibridge/doctrine` 4.0.3, `omnibridge/eloquent` 2.2.2, `omnibridge/twig` 2.0.0, `omnibridge/static` 1.1.0, `omnibridge/composer` and `react` 1.0.0 |
+| the core | `omnisense/omnibase` 7.4.1 |
+| the prepared structures (`omnipack/*`) | 2.x to 4.x; `omnipack/company` 1.3.0 |
 
 The table at the end of this page gives each family's packages one by one,
 from the catalogue: it is read from Packagist at each import.
@@ -48,9 +48,9 @@ composer config allow-plugins.omnibridge/composer true
 composer require omnisense/omnibase omnibridge/symfony
 ```
 
-Composer writes `^5.1` for the core. The prepared structures
-(`omnibase/blog`, `omnibase/marketplace`...) install the same way, each by
-its name: `composer require omnibase/blog`.
+Composer writes `^7.4` for the core. The prepared structures
+(`omnipack/blog`, `omnipack/marketplace`...) install the same way, each by
+its name: `composer require omnipack/blog`. They are Symfony bundles today.
 
 ## Not stable yet
 
@@ -61,8 +61,8 @@ Said as it is today:
   their Git address, and none is on npm or NuGet yet.
 - `omniauth/oauth` is abandoned: its sign-in through identity providers is
   `omnisense/omniauth`'s own, require that instead.
-- `omnibase/lawyer` and `omnibase/notary` are abandoned for
-  `omnibase/legal`, which holds the legal professions, a profile each.
+- the former `omnibase/lawyer` and `omnibase/notary` are replaced by
+  `omnipack/legal`, which holds the legal professions, a profile each.
 
 A development branch is for trying what is not released yet: named in the
 command (`omnibridge/static:1.x-dev`), Composer accepts it for that package

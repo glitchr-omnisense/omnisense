@@ -17,7 +17,7 @@ de chaque famille sont sous le vendeur `omnisense/` ; l'ancien nom
 `glitchr/…` est déclaré en `replace`, si bien qu'un projet qui le requiert
 encore reçoit le nouveau paquet. Les autres noms se lisent « la famille / un
 de ses membres » : `omnitrade/stripe` est un fournisseur d'un service
-extérieur, `omnibase/marketplace` une structure préparée — facultative :
+extérieur, `omnipack/marketplace` une structure préparée — facultative :
 rien dans le cœur ni dans les familles n'en dépend.
 
 ## Les versions

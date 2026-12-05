@@ -17,7 +17,7 @@ own package are under the `omnisense/` vendor; the former `glitchr/...`
 name is declared as a `replace`, so that a project still requiring it
 receives the new package. The other names read "the family / one of its
 members": `omnitrade/stripe` is a provider for an outside service,
-`omnibase/marketplace` a prepared structure - optional: nothing in the core
+`omnipack/marketplace` a prepared structure - optional: nothing in the core
 or the families depends on it.
 
 ## Versions

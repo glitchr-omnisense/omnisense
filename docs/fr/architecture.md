@@ -41,6 +41,7 @@ vérifie qu'aucune classe d'un cadre n'est chargée.
 | `omnibridge/symfony` | les contrats du cœur sur les services de Symfony, le bundle, les commandes |
 | `omnibridge/laravel` | les mêmes contrats sur le conteneur de Laravel, ses routes depuis les mêmes actions |
 | `omnibridge/doctrine` | le stockage, avec l'ORM Doctrine (indépendant des deux cadres) |
+| `omnibridge/eloquent` | le stockage, avec Eloquent, derrière les mêmes dépôts et les mêmes entités (sous Symfony comme sous Laravel) |
 | `omnibridge/twig` | le rendu côté serveur avec Twig |
 | `omnibridge/react` | les mêmes écrans comme propriétés de composants React |
 | `omnibridge/composer` | l'installation : les stubs et les retouches déclarées du cœur |

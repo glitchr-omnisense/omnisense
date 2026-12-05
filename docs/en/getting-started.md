@@ -16,7 +16,7 @@ structures**, which are optional.
 | Foundation: the families | `omnisense/omni<domain>` | one contract for one domain (parcels, payments, registers...), whatever service answers |
 | Foundation: the providers | `omni<domain>/<service>` | one service fulfilling its family's contract: one package per service, [to search for](/packages) |
 | Foundation: the bridges | `omnibridge/<target>` | the glue between the foundation and a framework, a storage, a view layer or a static host |
-| Optional: the prepared structures | `omnibase/<trade>` | a ready-made structure for a trade - entities, screens, back office, translations, demo data - assembled on the core |
+| Optional: the prepared structures | `omnipack/<trade>` | a ready-made structure for a trade - entities, screens, back office, translations, demo data - assembled on the core |
 
 The prepared structures are **optional**: nothing in the core or the
 families depends on them. A site takes one to go faster, or writes its own
@@ -65,8 +65,8 @@ composer config allow-plugins.omnibridge/composer true
 composer require omnisense/omnibase omnibridge/symfony
 ```
 
-Then, if it saves time, a prepared structure: `omnibase/blog`,
-`omnibase/marketplace`, `omnibase/agenda`... Each has its manual; none is
+Then, if it saves time, a prepared structure: `omnipack/blog`,
+`omnipack/marketplace`, `omnipack/agenda`... Each has its manual; none is
 required.
 
 ## Read on

@@ -58,11 +58,12 @@ home:
   tags_label: The families, one tag each
   bridges_eyebrow: omnibridge
   bridges_title: One bridge per framework, not one per structure
-  bridges_lead: 'The core knows no framework: a bridge ties it to Symfony, to Laravel, to Doctrine, to Twig, to React - a generic glue that knows no structure. Another framework is one more bridge, not a rewrite of every structure.'
+  bridges_lead: 'The core knows no framework: a bridge ties it to Symfony, to Laravel, to Doctrine, to Eloquent, to Twig, to React - a generic glue that knows no structure. Another framework is one more bridge, not a rewrite of every structure. The ready-made structures are Symfony bundles today.'
   bridge_found: In the catalogue
   bridge_planned: Planned
   bridge_symfony: Container, routing, forms, security.
-  bridge_doctrine: 'Storage: Doctrine stands on its own.'
+  bridge_doctrine: 'Storage: Doctrine or Eloquent, behind the same repositories.'
+  bridge_eloquent: 'Storage: Eloquent, under Symfony as under Laravel.'
   bridge_twig: 'Rendering: Twig stands on its own.'
   bridge_composer: 'Installation: the stubs and the core’s declared patches.'
   bridge_laravel: The core’s contracts on Laravel’s container.
@@ -84,7 +85,7 @@ floors:
   component:
     name: Prepared structures
     one: Prepared structure
-    pattern: omnibase/<trade>
+    pattern: omnipack/<trade>
     text: 'A ready-made structure for one trade - entities, screens, back office, translations, demo data - already assembled on the core. Optional: take one to go fast, or write your own on the core and the families.'
   family:
     name: Families
@@ -232,12 +233,12 @@ compat:
   families_title: The families run in plain PHP
   families_text: 'The core of an <code>omni*</code> family requires neither Symfony, nor Doctrine, nor Twig: only standalone libraries. Its registry is built by hand, in a script, a Laravel or a Symfony application. The Symfony bridge is in the package, under <code>Bridge/Symfony</code>, and nothing of it is loaded elsewhere.'
   families_proof: 'The proof: each family has a framework-free test (<code>Tests/BareTest.php</code>) that builds its registry by hand and checks that no framework class is loaded.'
-  omnibase_title: omnibase 4 runs through its bridges
-  omnibase_text: '<code>omnisense/omnibase</code> 4.x requires only its framework-free foundation: Symfony comes through <code>omnibridge/symfony</code>, Laravel through <code>omnibridge/laravel</code>, the storage and the rendering through <code>omnibridge/doctrine</code> and <code>omnibridge/twig</code>.'
+  omnibase_title: omnibase 7 runs through its bridges
+  omnibase_text: '<code>omnisense/omnibase</code> 7.x requires only its framework-free foundation: Symfony comes through <code>omnibridge/symfony</code>, Laravel through <code>omnibridge/laravel</code>, the storage through <code>omnibridge/doctrine</code> or <code>omnibridge/eloquent</code>, the rendering through <code>omnibridge/twig</code>.'
   agnostic_title: The prepared structures follow
-  agnostic_text: 'The prepared structures <code>omnibase/*</code> are Symfony bundles on the core today; each moves its trade to the root of its package (objects, rules, contracts) as it is reworked, its framework parts into bridges. The generic glue, which knows no structure:'
+  agnostic_text: 'The prepared structures <code>omnipack/*</code> are Symfony bundles on the core today: under Laravel, a site has the core and its own pages, not yet these structures. Each moves its trade to the root of its package (objects, rules, contracts) as it is reworked, its framework parts into bridges. The generic glue, which knows no structure:'
   bridge_symfony: container, routing, forms, security
-  bridge_doctrine: storage (Doctrine is standalone)
+  bridge_doctrine: storage, Doctrine or Eloquent behind the same repositories
   bridge_twig: rendering (Twig is standalone)
   bridge_composer: 'installation: the stubs and the core’s declared patches'
   bridge_laravel: the core’s contracts on Laravel’s container
@@ -248,7 +249,7 @@ structures:
   eyebrow: Prepared structures
   title: A ready-made structure, when it saves time
   count: '{count, plural, one {structure} other {structures}}'
-  note: Nothing in the core or the families depends on them. Symfony today, as the core is; all of them are in the package search.
+  note: Nothing in the core or the families depends on them. Symfony today; the core itself also runs under Laravel. All of them are in the package search.
   optional_note: 'A prepared structure, optional: nothing in the core or the families depends on it.'
 install:
   family: Family

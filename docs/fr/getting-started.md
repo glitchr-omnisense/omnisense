@@ -16,7 +16,7 @@ préparées**, facultatives.
 | Socle : les familles | `omnisense/omni<domaine>` | un contrat pour un domaine (colis, paiements, registres…), quel que soit le service qui répond |
 | Socle : les fournisseurs | `omni<domaine>/<service>` | un service qui remplit le contrat de sa famille : un paquet par service, [à chercher](/fr/paquets) |
 | Socle : les ponts | `omnibridge/<cible>` | la colle entre le socle et un cadre, un stockage, une couche de rendu ou un hébergement statique |
-| Facultatif : les structures préparées | `omnibase/<métier>` | une structure toute prête pour un métier — entités, écrans, back-office, traductions, données de démonstration — assemblée sur le cœur |
+| Facultatif : les structures préparées | `omnipack/<métier>` | une structure toute prête pour un métier — entités, écrans, back-office, traductions, données de démonstration — assemblée sur le cœur |
 
 Les structures préparées sont **facultatives** : rien dans le cœur ni dans
 les familles n'en dépend. Un site en prend une pour aller vite, ou écrit la
@@ -67,8 +67,8 @@ composer config allow-plugins.omnibridge/composer true
 composer require omnisense/omnibase omnibridge/symfony
 ```
 
-Puis, si elle fait gagner du temps, une structure préparée : `omnibase/blog`,
-`omnibase/marketplace`, `omnibase/agenda`… Chacune a son manuel ; aucune
+Puis, si elle fait gagner du temps, une structure préparée : `omnipack/blog`,
+`omnipack/marketplace`, `omnipack/agenda`… Chacune a son manuel ; aucune
 n'est requise.
 
 ## Lire la suite
