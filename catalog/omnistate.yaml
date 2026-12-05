@@ -15,7 +15,7 @@ text:
 packages:
   omnisense/omnistate:
     kind: family
-    description: "Omnistate: one contract for what states and registries know - companies, VAT numbers, domains and networks, professionals, civil records, public statistics (the Omnipay of public registers), each register's usage policy enforced."
+    description: "Omnistate: one contract for what states and registries know - companies, VAT numbers, domains and networks, professionals, civil records, public statistics, a company's dated legal and tax obligations (the Omnipay of public registers), each register's usage policy enforced."
     license: MIT
     keywords:
       - company
@@ -35,9 +35,11 @@ packages:
       - kyc
       - 'civil registry'
       - genealogy
+      - obligations
+      - 'tax calendar'
     repository: glitchr-omnisense/omnistate
     branch: 1.x
-    version: 1.0.1
+    version: 1.2.0
     requires:
       - omnisense/contracts
     verification: unstated
@@ -124,6 +126,35 @@ packages:
     repository: glitchr-omnisense/omnistate-eurostat
     branch: 1.x
     version: 1.0.0
+    requires:
+      - omnisense/contracts
+      - omnisense/omnistate
+    verification: unstated
+    docs: true
+  omnistate/france:
+    kind: provider
+    description: "Omnistate France: the dated legal and tax obligations of a French company (SCI, SARL, EURL, SAS, SASU) from its profile - returns, payments, partners' decisions, filings - each with its legal basis and its official source. No API: the rules are the package's own, checked against Légifrance and the DGFiP's calendar."
+    license: MIT
+    keywords:
+      - france
+      - obligations
+      - 'tax calendar'
+      - 'calendrier fiscal'
+      - echeances
+      - sci
+      - sarl
+      - sas
+      - is
+      - tva
+      - cfe
+      - cvae
+      - '2072'
+      - '2065'
+      - 'jours feries'
+      - omnistate
+    repository: glitchr-omnisense/omnistate-france
+    branch: 1.x
+    version: 1.2.0
     requires:
       - omnisense/contracts
       - omnisense/omnistate

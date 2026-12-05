@@ -13,274 +13,6 @@ text:
   en: 'omnisense/omnibase is the core of the sites: accounts and security, back office, translations, pictures, forms, screens - framework-free, run under Symfony or Laravel through omnibridge, stored through Doctrine or Eloquent. The prepared structures omnipack/<trade> assemble a trade on it in advance; they are Symfony bundles today, and optional: nothing in the core or the families depends on them.'
   fr: 'omnisense/omnibase est le cœur des sites : comptes et sécurité, back-office, traductions, images, formulaires, écrans — sans cadre, il tourne sous Symfony ou Laravel par omnibridge, stocké par Doctrine ou Eloquent. Les structures préparées omnipack/<métier> y assemblent un métier à l’avance ; ce sont aujourd’hui des bundles Symfony, facultatifs : rien dans le cœur ni dans les familles n’en dépend.'
 packages:
-  omnibase/admin:
-    kind: structure
-    description: 'Administration backoffice for base-bundle: dynamic CRUD, dashboard, menus and field-based form generation'
-    license: MIT
-    keywords:
-      - symfony
-      - admin
-      - backoffice
-      - crud
-      - dashboard
-    repository: glitchr-omnisense/omnibase-admin
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/agenda:
-    kind: structure
-    description: 'Concert dates and venues for omnibase: an Event is a Thread; the agenda page, ICS feeds and imports, Google Calendar links, JSON-LD MusicEvent.'
-    license: MIT
-    repository: glitchr-omnisense/omnibase-agenda
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/blog:
-    kind: structure
-    description: "Chronicles and visitors' comments for omnibase: a Post is a Thread, a Comment is read by Akismet before it goes online."
-    license: MIT
-    repository: glitchr-omnisense/omnibase-blog
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/booking:
-    kind: structure
-    description: "Stays booking for omnibase sites, built on omnisense/omnistay: hosts' listings with their calendars (blocked nights, minimum stays, prices per night and season), bookings held without double booking (symfony/lock) and paid through omnisense/omnitrade, reviews in both directions, guest-host messages, host payouts, and the back office - the site's own listings searched beside the hotels of other omnistay providers (omnistay/amadeus)."
-    license: MIT
-    repository: glitchr-omnisense/omnibase-booking
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibase/admin
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnisense/omnistay
-      - omnistay/local
-    verification: unstated
-    docs: true
-  omnibase/broadcast:
-    kind: structure
-    description: "A broadcast's site on omnibase: a programme, its episodes, what was played on stage (performances), the songs and who sang them - on omnibase/video's films and omnibase/music's performers."
-    license: MIT
-    repository: glitchr-omnisense/omnibase-broadcast
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-      - omnibase/music
-      - omnibase/video
-    verification: unstated
-    docs: true
-  omnibase/classroom:
-    kind: structure
-    description: "A teacher's open classroom for omnibase: levels and subjects, learning sequences and their sessions, idea cards, resources to download (free, for members, or sold through omnibase/marketplace)."
-    license: MIT
-    repository: glitchr-omnisense/omnibase-classroom
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/consent:
-    kind: structure
-    description: 'The cookie answer of every omnibase site, in one place: a small circle, a panel, the features the visitor answers for and what each keeps, a countdown, on @glitchr/flowjs/cookie.'
-    license: MIT
-    repository: glitchr-omnisense/omnibase-consent
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/consulting:
-    kind: structure
-    description: "Consulting for omnibase: an independent professional's services (Offering) presented on their site, the quote request on omnibase's contact model with its notice, kept and answered from the back office; the rules an offering keeps that a site or a profession adds; the hook for hours paid through omnibase/marketplace's Credit."
-    license: MIT
-    keywords:
-      - omnibase
-      - consulting
-      - services
-      - quote
-      - freelance
-    repository: glitchr-omnisense/omnibase-consulting
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/docs:
-    kind: structure
-    description: "The documentation, read from Markdown files: a manual in the back office, and public manuals - one per package, read in its repository, one version per branch - with a search (Typesense, or the pages' own index)."
-    license: MIT
-    keywords:
-      - symfony
-      - documentation
-      - markdown
-      - manual
-      - omnibase
-    repository: glitchr-omnisense/omnibase-docs
-    branch: '2.0'
-    version: 3.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/drive:
-    kind: structure
-    description: "The drive application for omnibase: a site's own cloud of folders and files - who each folder is for, sharing by name, workspaces with their tasks, search, previews, zips, download counts - on the site's storage or its Google Drive"
-    license: MIT
-    keywords:
-      - symfony
-      - drive
-      - cloud
-      - file-sharing
-      - documents
-      - google-drive
-      - flysystem
-    repository: glitchr-omnisense/omnibase-drive
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/estate:
-    kind: structure
-    description: 'Property management for omnibase: organisations, buildings and units, associates, leases and tenants, rent calls, receipts and online payment, contractors and work orders, invitations and a private space for each - posting to omnibase/ledger'
-    license: MIT
-    keywords:
-      - symfony
-      - property-management
-      - real-estate
-      - rental
-      - lease
-      - tenant
-      - sci
-    repository: glitchr-omnisense/omnibase-estate
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/faq:
-    kind: structure
-    description: 'A FAQ for omnibase: questions by section, answered in the back office, and the form to ask another.'
-    license: MIT
-    repository: glitchr-omnisense/omnibase-faq
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/forge:
-    kind: structure
-    description: 'Software forge for base-bundle: releases built from git tags, free and licensed downloads, a private Composer repository, a Unity registry (its documents written by omnisense/omnihub), client projects with a shared board, prepaid support hours and quotes - paid through base-bundle-market'
-    license: MIT
-    keywords:
-      - symfony
-      - forge
-      - licensing
-      - downloads
-      - composer
-      - support
-      - time-tracking
-      - quotes
-      - git
-    repository: glitchr-omnisense/omnibase-forge
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibase/admin
-      - omnibase/marketplace
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnisense/omnihub
-      - omnisense/omnistate
-      - omnistate/annuaire-entreprises
-    verification: unstated
-    docs: true
-  omnibase/forum:
-    kind: structure
-    description: 'Discussion forum for base-bundle: categories, topics built on Thread (tags, followers, likes), markdown posts, moderation and admin CRUD'
-    license: MIT
-    keywords:
-      - symfony
-      - forum
-      - bbs
-      - discussion
-    repository: glitchr-omnisense/omnibase-forum
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/gallery:
-    kind: structure
-    description: 'Albums of photographs for omnibase: an Album is a Thread, its Photos are ordered, one album is one creation.'
-    license: MIT
-    repository: glitchr-omnisense/omnibase-gallery
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/health:
-    kind: structure
-    description: 'The health regime on omnibase/office: a practice (multi-professional, nursing, physiotherapy...), its practitioners read from the RPPS, patients and their dependants, home care requests, fees, results sent through the encrypted vault, medical secrecy in who may read what, the emergency banner, GDPR export.'
-    license: MIT
-    keywords:
-      - symfony
-      - omnibase
-      - health
-      - 'maison de santé'
-      - 'cabinet infirmier'
-      - rpps
-      - teleconsultation
-      - patients
-    repository: glitchr-omnisense/omnibase-health
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/office
-    verification: unstated
-    docs: true
   omnibase/lawyer:
     kind: structure
     description: "The lawyers' regime on omnibase/office: a law firm's site within article 10 of the RIN - the domain name checked (10.5), specialisations from the certified list only and three dominant fields at most (10.2), wording checked against comparison, the fees and the mandatory fee agreement (11.1, 11.2), the consumer mediator of the profession, the memo of what is declared to the Ordre; fields of practice, the client's space on the encrypted vault, professional secrecy in who reads a document; the hook for paying fees online."
@@ -297,128 +29,7 @@ packages:
     repository: glitchr-forge/omnibase-lawyer
     branch: main
     requires:
-      - omnibase/office
-    verification: unstated
-    docs: true
-  omnibase/ledger:
-    kind: structure
-    description: 'Double-entry accounting for omnibase: books, a French chart of accounts, journals, parties and lettering, bank feeds through omnisense/omnibank, reconciliation with ranked suggestions, trial balance, general ledger, income statement, balance sheet and the FEC export'
-    license: MIT
-    keywords:
-      - symfony
-      - accounting
-      - ledger
-      - double-entry
-      - bank
-      - reconciliation
-      - lettering
-      - fec
-      - pcg
-    repository: glitchr-omnisense/omnibase-ledger
-    branch: main
-    version: 2.0.1
-    requires:
-      - omnisense/omnibank
       - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-    verification: unstated
-    docs: true
-  omnibase/legal:
-    kind: structure
-    description: "The legal professions on omnibase, one bundle and a profile for each: a lawyer's firm (the RIN's article 10 - domain name, certified specialisations, fees and their agreement, the declaration to the Ordre), a notary's office (regulated tariff and discounts, addresses in notaires.fr, the declaration to the chamber, the profession's charter), a jurist (nothing the law of 31 December 1971 reserves to a regulated profession). In common, on omnibase/office: fields of practice, a first appointment asked without an account, the client's space on the encrypted vault, who of the practice reads a document, the compliance checks of the back office."
-    license: MIT
-    keywords:
-      - symfony
-      - omnibase
-      - legal
-      - avocat
-      - lawyer
-      - notaire
-      - notary
-      - juriste
-      - jurist
-      - compliance
-      - déontologie
-    repository: glitchr-omnisense/omnibase-legal
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/mailbox:
-    kind: structure
-    description: 'Private messaging for base-bundle: member-to-member conversations with an inbox, archives, read state, quotas and flood control'
-    license: MIT
-    keywords:
-      - symfony
-      - mailbox
-      - messaging
-      - 'private messages'
-    repository: glitchr-omnisense/omnibase-mailbox
-    branch: main
-    version: 2.0.1
-    requires:
-      - omnibridge/doctrine
-      - omnibridge/symfony
-      - omnisense/omnibase
-    verification: unstated
-    docs: true
-  omnibase/marketplace:
-    kind: structure
-    description: 'Marketplace for base-bundle: stores, products and variants, carts and orders, payment through pluggable gateways, sales rules (discounts, fees, taxes), reviews'
-    license: MIT
-    keywords:
-      - symfony
-      - marketplace
-      - ecommerce
-      - shop
-      - product
-      - order
-      - cart
-      - shopify
-    repository: glitchr-omnisense/omnibase-marketplace
-    branch: main
-    version: 2.0.1
-    requires:
-      - omnibase/admin
-      - omnibridge/doctrine
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnisense/omnistate
-      - omnistate/annuaire-entreprises
-      - omnistate/vies
-    verification: unstated
-    docs: true
-  omnibase/music:
-    kind: structure
-    description: "A musician's site on omnibase: discography with the label in front, repertoire, videos, instrument, performers, and a dependency-free player - the listening links through omnisense/omnisong."
-    license: MIT
-    repository: glitchr-omnisense/omnibase-music
-    branch: main
-    version: 2.0.0
-    requires:
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
-      - omnibase/video
-      - omnisense/omnisong
-    verification: unstated
-    docs: true
-  omnibase/newsletter:
-    kind: structure
-    description: 'A newsletter for omnibase: subscribers with double opt-in, campaigns written in the back office and sent through Messenger, a monthly digest drafted from the site’s sources.'
-    license: MIT
-    repository: glitchr-omnisense/omnibase-newsletter
-    branch: main
-    version: 2.0.1
-    requires:
-      - omnibridge/doctrine
-      - omnibridge/symfony
-      - omnisense/omnibase
-      - omnibase/admin
     verification: unstated
     docs: true
   omnibase/notary:
@@ -436,10 +47,408 @@ packages:
     repository: glitchr-forge/omnibase-notary
     branch: main
     requires:
-      - omnibase/office
+      - omnibridge/symfony
+      - omnisense/omnibase
     verification: unstated
     docs: true
-  omnibase/office:
+  omnipack/admin:
+    kind: structure
+    description: 'Administration backoffice for base-bundle: dynamic CRUD, dashboard, menus and field-based form generation'
+    license: MIT
+    keywords:
+      - symfony
+      - admin
+      - backoffice
+      - crud
+      - dashboard
+    repository: glitchr-omnisense/omnipack-admin
+    branch: main
+    version: 2.2.2
+    requires:
+      - omnibridge/symfony
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/agenda:
+    kind: structure
+    description: 'Concert dates and venues for omnibase: an Event is a Thread; the agenda page, ICS feeds and imports, Google Calendar links, JSON-LD MusicEvent.'
+    license: MIT
+    repository: glitchr-omnisense/omnipack-agenda
+    branch: main
+    version: 2.2.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/blog:
+    kind: structure
+    description: "Chronicles and visitors' comments for omnibase: a Post is a Thread, a Comment is read by Akismet before it goes online."
+    license: MIT
+    repository: glitchr-omnisense/omnipack-blog
+    branch: main
+    version: 2.2.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/booking:
+    kind: structure
+    description: "Stays booking for omnibase sites, built on omnisense/omnistay: hosts' listings with their calendars (blocked nights, minimum stays, prices per night and season), bookings held without double booking (symfony/lock) and paid through omnisense/omnitrade, reviews in both directions, guest-host messages, host payouts, and the back office - the site's own listings searched beside the hotels of other omnistay providers (omnistay/amadeus)."
+    license: MIT
+    repository: glitchr-omnisense/omnipack-booking
+    branch: main
+    version: 3.0.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+      - omnisense/omnistay
+    verification: unstated
+    docs: true
+  omnipack/broadcast:
+    kind: structure
+    description: "A broadcast's site on omnibase: a programme, its episodes, what was played on stage (performances), the songs and who sang them - on omnibase/video's films and omnibase/music's performers."
+    license: MIT
+    repository: glitchr-omnisense/omnipack-broadcast
+    branch: main
+    version: 2.2.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnipack/music
+      - omnipack/video
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/classroom:
+    kind: structure
+    description: "A teacher's open classroom for omnibase: levels and subjects, learning sequences and their sessions, idea cards, resources to download (free, for members, or sold through omnibase/marketplace)."
+    license: MIT
+    repository: glitchr-omnisense/omnipack-classroom
+    branch: main
+    version: 3.1.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/company:
+    kind: structure
+    description: "The site's company for omnibase: its SIREN in the back office settings, its register identity, and the deadlines it must not miss, reminded to the administrators."
+    license: MIT
+    keywords:
+      - symfony
+      - company
+      - siren
+      - deadlines
+      - reminders
+    repository: glitchr-omnisense/omnipack-company
+    branch: main
+    version: 1.3.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/consent:
+    kind: structure
+    description: 'The cookie answer of every omnibase site, in one place: a small circle, a panel, the features the visitor answers for and what each keeps, a countdown, on @glitchr/flowjs/cookie.'
+    license: MIT
+    repository: glitchr-omnisense/omnipack-consent
+    branch: main
+    version: 2.2.1
+    requires:
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/consulting:
+    kind: structure
+    description: "Consulting for omnibase: an independent professional's services (Offering) presented on their site, the quote request on omnibase's contact model with its notice, kept and answered from the back office; the rules an offering keeps that a site or a profession adds; the hook for hours paid through omnibase/marketplace's Credit."
+    license: MIT
+    keywords:
+      - omnibase
+      - consulting
+      - services
+      - quote
+      - freelance
+    repository: glitchr-omnisense/omnipack-consulting
+    branch: main
+    version: 3.0.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/docs:
+    kind: structure
+    description: "The documentation, read from Markdown files: a manual in the back office, and public manuals - one per package, read in its repository, one version per branch - with a search (Typesense, or the pages' own index)."
+    license: MIT
+    keywords:
+      - symfony
+      - documentation
+      - markdown
+      - manual
+      - omnibase
+    repository: glitchr-omnisense/omnipack-docs
+    branch: '2.0'
+    version: 3.1.0
+    requires:
+      - omnibridge/symfony
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/drive:
+    kind: structure
+    description: "The drive application for omnibase: a site's own cloud of folders and files - who each folder is for, sharing by name, workspaces with their tasks, search, previews, zips, download counts - on the site's storage or its Google Drive"
+    license: MIT
+    keywords:
+      - symfony
+      - drive
+      - cloud
+      - file-sharing
+      - documents
+      - google-drive
+      - flysystem
+    repository: glitchr-omnisense/omnipack-drive
+    branch: main
+    version: 2.2.0
+    requires:
+      - omnibridge/symfony
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/estate:
+    kind: structure
+    description: 'Property management for omnibase: organisations, buildings and units, associates, leases and tenants, rent calls, receipts and online payment, contractors and work orders, invitations and a private space for each - posting to omnibase/ledger'
+    license: MIT
+    keywords:
+      - symfony
+      - property-management
+      - real-estate
+      - rental
+      - lease
+      - tenant
+      - sci
+    repository: glitchr-omnisense/omnipack-estate
+    branch: main
+    version: 2.2.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/faq:
+    kind: structure
+    description: 'A FAQ for omnibase: questions by section, answered in the back office, and the form to ask another.'
+    license: MIT
+    repository: glitchr-omnisense/omnipack-faq
+    branch: main
+    version: 2.1.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/forge:
+    kind: structure
+    description: "Software forge for omnisense/omnibase: software and its versions, builds per platform, downloads, each version's documentation and a publish API. Licences and paid downloads (omnipack/marketplace), releases from git tags and a Composer repository (git/git-bundle) and a Unity registry (omnisense/omnihub) switch on when their packages are installed"
+    license: MIT
+    keywords:
+      - symfony
+      - forge
+      - versions
+      - downloads
+      - releases
+      - documentation
+      - licensing
+      - composer
+      - git
+    repository: glitchr-omnisense/omnipack-forge
+    branch: main
+    version: 4.0.2
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/forum:
+    kind: structure
+    description: 'Discussion forum for base-bundle: categories, topics built on Thread (tags, followers, likes), markdown posts, moderation and admin CRUD'
+    license: MIT
+    keywords:
+      - symfony
+      - forum
+      - bbs
+      - discussion
+    repository: glitchr-omnisense/omnipack-forum
+    branch: main
+    version: 2.1.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/gallery:
+    kind: structure
+    description: 'Albums of photographs for omnibase: an Album is a Thread, its Photos are ordered, one album is one creation.'
+    license: MIT
+    repository: glitchr-omnisense/omnipack-gallery
+    branch: main
+    version: 3.0.0
+    requires:
+      - omnibridge/symfony
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/health:
+    kind: structure
+    description: 'The health regime on omnibase/office: a practice (multi-professional, nursing, physiotherapy...), its practitioners read from the RPPS, patients and their dependants, home care requests, fees, results sent through the encrypted vault, medical secrecy in who may read what, the emergency banner, GDPR export.'
+    license: MIT
+    keywords:
+      - symfony
+      - omnibase
+      - health
+      - 'maison de santé'
+      - 'cabinet infirmier'
+      - rpps
+      - teleconsultation
+      - patients
+    repository: glitchr-omnisense/omnipack-health
+    branch: main
+    version: 2.2.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/office
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/ledger:
+    kind: structure
+    description: 'Double-entry accounting for omnibase: books, a French chart of accounts, journals, parties and lettering, bank feeds through omnisense/omnibank, reconciliation with ranked suggestions, trial balance, general ledger, income statement, balance sheet and the FEC export'
+    license: MIT
+    keywords:
+      - symfony
+      - accounting
+      - ledger
+      - double-entry
+      - bank
+      - reconciliation
+      - lettering
+      - fec
+      - pcg
+    repository: glitchr-omnisense/omnipack-ledger
+    branch: main
+    version: 3.1.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibank
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/legal:
+    kind: structure
+    description: "The legal professions on omnibase, one bundle and a profile for each: a lawyer's firm (the RIN's article 10 - domain name, certified specialisations, fees and their agreement, the declaration to the Ordre), a notary's office (regulated tariff and discounts, addresses in notaires.fr, the declaration to the chamber, the profession's charter), a jurist (nothing the law of 31 December 1971 reserves to a regulated profession). In common, on omnibase/office: fields of practice, a first appointment asked without an account, the client's space on the encrypted vault, who of the practice reads a document, the compliance checks of the back office."
+    license: MIT
+    keywords:
+      - symfony
+      - omnibase
+      - legal
+      - avocat
+      - lawyer
+      - notaire
+      - notary
+      - juriste
+      - jurist
+      - compliance
+      - déontologie
+    repository: glitchr-omnisense/omnipack-legal
+    branch: main
+    version: 3.0.0
+    requires:
+      - omnibridge/symfony
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/mailbox:
+    kind: structure
+    description: 'Private messaging for base-bundle: member-to-member conversations with an inbox, archives, read state, quotas and flood control'
+    license: MIT
+    keywords:
+      - symfony
+      - mailbox
+      - messaging
+      - 'private messages'
+    repository: glitchr-omnisense/omnipack-mailbox
+    branch: main
+    version: 3.0.0
+    requires:
+      - omnibridge/symfony
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/marketplace:
+    kind: structure
+    description: 'Marketplace for base-bundle: stores, products and variants, carts and orders, payment through pluggable gateways, sales rules (discounts, fees, taxes), reviews'
+    license: MIT
+    keywords:
+      - symfony
+      - marketplace
+      - ecommerce
+      - shop
+      - product
+      - order
+      - cart
+      - shopify
+    repository: glitchr-omnisense/omnipack-marketplace
+    branch: main
+    version: 4.0.1
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+      - omnisense/omnistate
+    verification: unstated
+    docs: true
+  omnipack/music:
+    kind: structure
+    description: "A musician's site on omnibase: discography with the label in front, repertoire, videos, instrument, performers, and a dependency-free player - the listening links through omnisense/omnisong."
+    license: MIT
+    repository: glitchr-omnisense/omnipack-music
+    branch: main
+    version: 3.2.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+      - omnisense/omnisong
+    verification: unstated
+    docs: true
+  omnipack/newsletter:
+    kind: structure
+    description: 'A newsletter for omnibase: subscribers with double opt-in, campaigns written in the back office and sent through Messenger, a monthly digest drafted from the site’s sources.'
+    license: MIT
+    repository: glitchr-omnisense/omnipack-newsletter
+    branch: main
+    version: 3.1.0
+    requires:
+      - omnibridge/symfony
+      - omnipack/admin
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
+  omnipack/office:
     kind: structure
     description: 'A professional practice on omnibase - the office, its team, its hours and contact (core), appointments by slot or by request (Booking), an encrypted document vault per recipient with its access log (Share), a video room with a waiting room, its calls carried by a omnisense/omnimeet gateway - from browser to browser by default (Visio). Shared by the regulated professions: health, notaries, lawyers.'
     license: MIT
@@ -453,31 +462,29 @@ packages:
       - encryption
       - webrtc
       - teleconsultation
-    repository: glitchr-omnisense/omnibase-office
+    repository: glitchr-omnisense/omnipack-office
     branch: main
-    version: 2.0.1
+    version: 3.1.1
     requires:
-      - omnibridge/doctrine
       - omnibridge/symfony
       - omnisense/omnibase
-      - omnimeet/direct
       - omnisense/omnimeet
     verification: unstated
     docs: true
-  omnibase/press:
+  omnipack/press:
     kind: structure
     description: 'Press for omnibase: quotes, hi-res photos with credits, biographies in three lengths - the press kit page an artist’s agency asks for.'
     license: MIT
-    repository: glitchr-omnisense/omnibase-press
+    repository: glitchr-omnisense/omnipack-press
     branch: main
-    version: 2.0.0
+    version: 3.0.0
     requires:
       - omnibridge/symfony
+      - omnipack/admin
       - omnisense/omnibase
-      - omnibase/admin
     verification: unstated
     docs: true
-  omnibase/restaurant:
+  omnipack/restaurant:
     kind: structure
     description: 'A restaurant on omnibase: the dining room and its layouts (a floor-plan editor, a QR poster per table), meal services and table reservations (availability under a lock, a public form, a management link, ICS), the menu (dishes as omnibase/marketplace products, sections, set menus, EU allergens), ordering at the table by QR code (sessions, rounds, tickets), the pass for the staff, and the delivery and booking platforms through omnisense/omnifood.'
     license: MIT
@@ -490,18 +497,17 @@ packages:
       - 'kitchen display'
       - omnibase
       - omnifood
-    repository: glitchr-omnisense/omnibase-restaurant
+    repository: glitchr-omnisense/omnipack-restaurant
     branch: main
-    version: 2.0.1
+    version: 4.0.0
     requires:
-      - omnibridge/doctrine
       - omnibridge/symfony
+      - omnipack/admin
+      - omnipack/marketplace
       - omnisense/omnibase
-      - omnibase/admin
-      - omnibase/marketplace
     verification: unstated
     docs: true
-  omnibase/scholar:
+  omnipack/scholar:
     kind: structure
     description: "Scholar for omnibase: a researcher's site - publications read from OpenAlex, HAL, Crossref and the other omnisense/omnischolar sources, validated before they show, with manual overrides that survive each sync; the CV (positions, degrees, awards, grants, courses, supervisions), research themes and projects; publication, book, CV and teaching pages, BibTeX / RIS exports, schema.org JSON-LD."
     license: MIT
@@ -514,41 +520,41 @@ packages:
       - openalex
       - hal
       - omnischolar
-    repository: glitchr-omnisense/omnibase-scholar
+    repository: glitchr-omnisense/omnipack-scholar
     branch: main
-    version: 2.0.0
+    version: 3.0.0
     requires:
       - omnibridge/symfony
+      - omnipack/admin
       - omnisense/omnibase
-      - omnibase/admin
       - omnisense/omnischolar
     verification: unstated
     docs: true
-  omnibase/social:
+  omnipack/social:
     kind: structure
     description: 'Social publishing for omnibase: a reel rendered from the site’s own template (ffmpeg), published on each network through omnisense/omnipost, and the account’s feed cached for a wall on the site.'
     license: MIT
-    repository: glitchr-omnisense/omnibase-social
+    repository: glitchr-omnisense/omnipack-social
     branch: main
-    version: 2.0.0
+    version: 3.0.0
     requires:
       - omnibridge/symfony
+      - omnipack/admin
       - omnisense/omnibase
-      - omnibase/admin
       - omnisense/omnipost
     verification: unstated
     docs: true
-  omnibase/video:
+  omnipack/video:
     kind: structure
     description: "A video platform on omnibase: videos and channels, resumable uploads through tusd, HLS transcoding with ffmpeg, a player that keeps playing across pages, views, likes, timed comments, playlists, subscriptions, reports, a members' studio, local suggestions (Gorse optional) and a Typesense index."
     license: MIT
-    repository: glitchr-omnisense/omnibase-video
+    repository: glitchr-omnisense/omnipack-video
     branch: main
-    version: 2.0.0
+    version: 3.2.0
     requires:
       - omnibridge/symfony
+      - omnipack/admin
       - omnisense/omnibase
-      - omnibase/admin
     verification: unstated
     docs: true
   omnisense/omnibase:
@@ -562,7 +568,7 @@ packages:
       - contracts
     repository: glitchr-omnisense/omnibase
     branch: 7.x
-    version: 7.1.0
+    version: 7.4.1
     requires:
       - omnibridge/composer
       - omnisense/omnibridge

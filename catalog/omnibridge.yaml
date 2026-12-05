@@ -25,13 +25,28 @@ packages:
     version: 1.0.0
     verification: unstated
     docs: true
+  omnibridge/demo:
+    kind: bridge
+    description: 'omnibase''s demonstration, a package a site installs or not: the `demo` environment - declared accounts one per role, reset every night (demo:reset), the sign-in page''s note, a back office kept to its own accounts, no page indexed, no e-mail sent -, its classes under omnibase''s Base\ names (Base\Demo\*), framework-free; omnibridge/symfony and omnibridge/laravel hook it where it is installed'
+    license: MIT
+    keywords:
+      - omnibase
+      - demo
+      - demonstration
+    repository: glitchr-omnisense/omnibridge-demo
+    branch: 1.x
+    version: 1.5.0
+    requires:
+      - omnisense/omnibase
+    verification: unstated
+    docs: true
   omnibridge/doctrine:
     kind: bridge
     description: "omnibase's persistence on Doctrine, and the storage glue of omnibase sites, framework-free: Doctrine reading the structure described outside of it (omnisense/omnibridge's schema), the naming strategy, the UTC date types, an entity manager built with them; behind the core's contracts, the compiler of the finder language, the statements of the backend-only queries and the mapping. It declares no repository: the core's repositories are the same on every persistence. The Doctrine classes a host's configuration names are declared under the core's own namespace."
     license: MIT
     repository: glitchr-omnisense/omnibridge-doctrine
     branch: 4.x
-    version: 4.0.0
+    version: 4.0.3
     requires:
       - omnisense/omnibridge
     verification: unstated
@@ -48,7 +63,7 @@ packages:
       - framework-agnostic
     repository: glitchr-omnisense/omnibridge-eloquent
     branch: 2.x
-    version: 2.1.0
+    version: 2.2.2
     requires:
       - omnisense/omnibridge
     verification: unstated
@@ -65,7 +80,7 @@ packages:
       - doctrine
     repository: glitchr-omnisense/omnibridge-laravel
     branch: 2.x
-    version: 2.0.2
+    version: 2.6.0
     requires:
       - omnibridge/twig
       - omnisense/omnibase
@@ -114,7 +129,7 @@ packages:
       - symfony
     repository: glitchr-omnisense/omnibridge-symfony
     branch: 3.x
-    version: 3.1.1
+    version: 3.5.0
     requires:
       - omnibridge/twig
       - omnisense/omnibridge
@@ -143,6 +158,6 @@ packages:
       - laravel
     repository: glitchr-omnisense/omnibridge
     branch: 2.x
-    version: 2.0.1
+    version: 2.1.1
     verification: unstated
     docs: true

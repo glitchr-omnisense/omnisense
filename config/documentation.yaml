@@ -15,7 +15,9 @@
 # A series is named after its branch, or by hand after its releases (2.x on
 # main): the import moves the one that follows the package's branch. A series
 # renamed so lists its former names, `formerly: [main]`: their addresses
-# redirect, page by page, to it.
+# redirect, page by page, to it. A package renamed lists its former names too
+# (`formerly: [omnibase/blog]`, from its composer.json's `replace` when the
+# import moved its manual): the addresses under its former key redirect to it.
 # A series kept for history keeps its ref: add it by hand, with its tag or commit,
 # without a branch when its branch now carries a later series.
 # A package without a docs/ folder can have its manual added by hand, `path: ''`:
@@ -167,262 +169,6 @@ packages:
         ref: 29048ba3890ab08d9264791d9d3d78fcb6ed5b20
         pinned: branch-head
         path: docs/
-  omnibase-admin:
-    package: omnibase/admin
-    repository: glitchr-omnisense/omnibase-admin
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 7cc3f9d5c63834c6bb3641c28d0d41b60b6372c7
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 71fd0a39c27c3acdc153ee407f6068d3c9c3945d
-        pinned: tag
-        path: docs/
-  omnibase-agenda:
-    package: omnibase/agenda
-    repository: glitchr-omnisense/omnibase-agenda
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: f57411308060345ab913f8ac44cd266ddeb551a8
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 27a1c3aedfac7bd6323dcadf267c0ff055300999
-        pinned: tag
-        path: docs/
-  omnibase-blog:
-    package: omnibase/blog
-    repository: glitchr-omnisense/omnibase-blog
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: e3691fccabe485fcba27d716d0140d234d23be40
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: b56a90bae15e36b9af8b8cf3deaeb996c478a148
-        pinned: tag
-        path: docs/
-  omnibase-booking:
-    package: omnibase/booking
-    repository: glitchr-omnisense/omnibase-booking
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: a9bb63e37d401b93c4d4954cd08954f62359be36
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 15aaf537ed824dc09de30a5acc089d0c40aaff04
-        pinned: tag
-        path: docs/
-  omnibase-broadcast:
-    package: omnibase/broadcast
-    repository: glitchr-omnisense/omnibase-broadcast
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 153da6ccab4b0e42e02e21308f808bbc05c2d556
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: d9669c8018584b11af85cff2cf37cd2d5bb03c72
-        pinned: tag
-        path: docs/
-  omnibase-classroom:
-    package: omnibase/classroom
-    repository: glitchr-omnisense/omnibase-classroom
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: d8127dfefd3b33d085ef1555db5032d1ab079674
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 7116f34d927ce5fed5cf168185a6f2ee1fe49c1a
-        pinned: tag
-        path: docs/
-  omnibase-consent:
-    package: omnibase/consent
-    repository: glitchr-omnisense/omnibase-consent
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 701fe1146c5cb98c87dcc09f3cc3d86a8a731743
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: d1a892d2c423012508f5ca44156cd4b8961cb11a
-        pinned: tag
-        path: docs/
-  omnibase-consulting:
-    package: omnibase/consulting
-    repository: glitchr-omnisense/omnibase-consulting
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 393e4766d6910cbfa32d85aa3b800953f6ac956d
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: e3814462f0736753dda845db6504b03a8a6a9982
-        pinned: tag
-        path: docs/
-  omnibase-docs:
-    package: omnibase/docs
-    repository: glitchr-omnisense/omnibase-docs
-    default: 3.x
-    versions:
-      3.x:
-        branch: '2.0'
-        ref: 700306046c63897d1b9ed76ad5633cb0d651c320
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - '2.0'
-      2.x:
-        ref: bc72d4652fe0b638ea2fddb937d9cddd5a9c606f
-        pinned: tag
-        path: docs/
-  omnibase-drive:
-    package: omnibase/drive
-    repository: glitchr-omnisense/omnibase-drive
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 84aeeb3936bf733b550818a34416b08f6209d25e
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 70754a52d276bf2fd9175a2699c805e904753da5
-        pinned: tag
-        path: docs/
-  omnibase-estate:
-    package: omnibase/estate
-    repository: glitchr-omnisense/omnibase-estate
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 836477900ff9719339d275e8e539740ce0f2332e
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: af83a76148d08146d4b498721aa1a45ed93098e9
-        pinned: tag
-        path: docs/
-  omnibase-faq:
-    package: omnibase/faq
-    repository: glitchr-omnisense/omnibase-faq
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: e9c4a0386bc2c046002d8fb67cbabdb8a44d970c
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: ee2a9814702c833230ff102acffa372a5a7c054e
-        pinned: tag
-        path: docs/
-  omnibase-forge:
-    package: omnibase/forge
-    repository: glitchr-omnisense/omnibase-forge
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 9aa65b6911a5016ead990e57b5a2f7d73a7d78b7
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: dfd3d96226421c9859578224a86e2b095970e18b
-        pinned: tag
-        path: docs/
-  omnibase-forum:
-    package: omnibase/forum
-    repository: glitchr-omnisense/omnibase-forum
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 76764e389991fb8d0592c9f9c1da9bd1dee3d7b5
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: e7fb2a3bccb9b61fbd2f85ad9216860307a0914f
-        pinned: tag
-        path: docs/
-  omnibase-gallery:
-    package: omnibase/gallery
-    repository: glitchr-omnisense/omnibase-gallery
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 5ec266116efec2d1e9419ddf1f77a8ff0006b105
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: d1ee0ddb3e64d710284c7c7e772915454d0a6497
-        pinned: tag
-        path: docs/
-  omnibase-health:
-    package: omnibase/health
-    repository: glitchr-omnisense/omnibase-health
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 8a672b56ddf98b58dde19db0cda1e3788d4a35f7
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 6ef5c9f0ef79abd92c2175087b81a62c5869f70b
-        pinned: tag
-        path: docs/
   omnibase-lawyer:
     package: omnibase/lawyer
     repository: glitchr-forge/omnibase-lawyer
@@ -433,102 +179,6 @@ packages:
         ref: abd1ac17af6d13ef0ec1e93e1df2b929a7bafe9e
         pinned: branch-head
         path: docs/
-  omnibase-ledger:
-    package: omnibase/ledger
-    repository: glitchr-omnisense/omnibase-ledger
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: e63c9681094b1ed771cf2e737694fe8246dea02e
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 1af1628305e845933927b881790b15af1dd7fe69
-        pinned: tag
-        path: docs/
-  omnibase-legal:
-    package: omnibase/legal
-    repository: glitchr-omnisense/omnibase-legal
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 3eb2c9e19b26871aa522c03c3fe02ac99d6bfb22
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: e77c6f8d00eea59f20c8fdee925ed4a0aef76132
-        pinned: tag
-        path: docs/
-  omnibase-mailbox:
-    package: omnibase/mailbox
-    repository: glitchr-omnisense/omnibase-mailbox
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 7b3bd58627e14dca1c668086ebc205e25f35b696
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: e6283c4b8e8ee7bcb1ad2feabd1063a3d0506d8d
-        pinned: tag
-        path: docs/
-  omnibase-marketplace:
-    package: omnibase/marketplace
-    repository: glitchr-omnisense/omnibase-marketplace
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: e5e3ce75af03092b63bac7a0dad1ed1c369f4ad4
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: a9abaa31b551fde3cf86cf8e370e57c245e78610
-        pinned: tag
-        path: docs/
-  omnibase-music:
-    package: omnibase/music
-    repository: glitchr-omnisense/omnibase-music
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 845ca00c68afacd5b93294ca507e78dbf9c00740
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: cc09e2d73ca0bbef978edb9d813c8d2600f5f8d9
-        pinned: tag
-        path: docs/
-  omnibase-newsletter:
-    package: omnibase/newsletter
-    repository: glitchr-omnisense/omnibase-newsletter
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 9689037110939295494e9d561adba499ce2675a2
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 094817ab870488630d8778da25abcf3123baf731
-        pinned: tag
-        path: docs/
   omnibase-notary:
     package: omnibase/notary
     repository: glitchr-forge/omnibase-notary
@@ -538,102 +188,6 @@ packages:
         branch: main
         ref: a8f661ba1e782b8a55fb1aaed9163d10b629fa0c
         pinned: branch-head
-        path: docs/
-  omnibase-office:
-    package: omnibase/office
-    repository: glitchr-omnisense/omnibase-office
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 3a09c1caa3c6194898b0d45cdacfec91439f2a92
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: a7bcbaa23fc34dc6d99e6ae82bf39ea1c083a475
-        pinned: tag
-        path: docs/
-  omnibase-press:
-    package: omnibase/press
-    repository: glitchr-omnisense/omnibase-press
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 316d9c6dca83ff8357955b99bb717746d9e99e12
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: cdd4e2baa9c1c107ea2f2d05db3c28c5e3617cab
-        pinned: tag
-        path: docs/
-  omnibase-restaurant:
-    package: omnibase/restaurant
-    repository: glitchr-omnisense/omnibase-restaurant
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: c2edfcf73c6e6fb25e80f3e687b4dd90cd1985fc
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 633398a032217f913c83f1488b388a083639faaf
-        pinned: tag
-        path: docs/
-  omnibase-scholar:
-    package: omnibase/scholar
-    repository: glitchr-omnisense/omnibase-scholar
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: bb003e541645e347e91a1f97536635fa6ae69af1
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 742dd32344ee6ca6212d40ef71e0deb4bdb0c105
-        pinned: tag
-        path: docs/
-  omnibase-social:
-    package: omnibase/social
-    repository: glitchr-omnisense/omnibase-social
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 1d2889d63227dc1f7b2bdb9aca027c5a0beb388b
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 9b83493149f8d0f5e2b74b3035f5028b1e41fa71
-        pinned: tag
-        path: docs/
-  omnibase-video:
-    package: omnibase/video
-    repository: glitchr-omnisense/omnibase-video
-    default: 2.x
-    versions:
-      2.x:
-        branch: main
-        ref: 74c9facc65feaeeedd89c1498f74b135b6cb7905
-        pinned: branch-head
-        path: docs/
-        formerly:
-          - main
-      1.x:
-        ref: 33b3f263714ecd9482ee77956f483a5a2d56480e
-        pinned: tag
         path: docs/
   omnibill:
     package: omnisense/omnibill
@@ -718,6 +272,16 @@ packages:
       1.x:
         branch: 1.x
         ref: 808c39343dee71662cc1d3ee32ec849e0065f9ab
+        pinned: branch-head
+        path: docs/
+  omnibridge-demo:
+    package: omnibridge/demo
+    repository: glitchr-omnisense/omnibridge-demo
+    default: 1.x
+    versions:
+      1.x:
+        branch: 1.x
+        ref: f1e10db7fe5473286b6a044214fa9feabbf72ed8
         pinned: branch-head
         path: docs/
   omnibridge-doctrine:
@@ -2185,6 +1749,520 @@ packages:
         ref: aeecc7d1944baa1baa9782218b1fbcaa59aee3fb
         pinned: branch-head
         path: docs/
+  omnipack-admin:
+    package: omnipack/admin
+    formerly:
+      - omnibase/admin
+    repository: glitchr-omnisense/omnipack-admin
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 7cc3f9d5c63834c6bb3641c28d0d41b60b6372c7
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 71fd0a39c27c3acdc153ee407f6068d3c9c3945d
+        pinned: tag
+        path: docs/
+  omnipack-agenda:
+    package: omnipack/agenda
+    formerly:
+      - omnibase/agenda
+    repository: glitchr-omnisense/omnipack-agenda
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: f57411308060345ab913f8ac44cd266ddeb551a8
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 27a1c3aedfac7bd6323dcadf267c0ff055300999
+        pinned: tag
+        path: docs/
+  omnipack-blog:
+    package: omnipack/blog
+    formerly:
+      - omnibase/blog
+    repository: glitchr-omnisense/omnipack-blog
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: e3691fccabe485fcba27d716d0140d234d23be40
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: b56a90bae15e36b9af8b8cf3deaeb996c478a148
+        pinned: tag
+        path: docs/
+  omnipack-booking:
+    package: omnipack/booking
+    formerly:
+      - omnibase/booking
+    repository: glitchr-omnisense/omnipack-booking
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: a9bb63e37d401b93c4d4954cd08954f62359be36
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 15aaf537ed824dc09de30a5acc089d0c40aaff04
+        pinned: tag
+        path: docs/
+  omnipack-broadcast:
+    package: omnipack/broadcast
+    formerly:
+      - omnibase/broadcast
+    repository: glitchr-omnisense/omnipack-broadcast
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 153da6ccab4b0e42e02e21308f808bbc05c2d556
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: d9669c8018584b11af85cff2cf37cd2d5bb03c72
+        pinned: tag
+        path: docs/
+  omnipack-classroom:
+    package: omnipack/classroom
+    formerly:
+      - omnibase/classroom
+    repository: glitchr-omnisense/omnipack-classroom
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: d8127dfefd3b33d085ef1555db5032d1ab079674
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 7116f34d927ce5fed5cf168185a6f2ee1fe49c1a
+        pinned: tag
+        path: docs/
+  omnipack-company:
+    package: omnipack/company
+    repository: glitchr-omnisense/omnipack-company
+    default: main
+    versions:
+      main:
+        branch: main
+        ref: 7b65065313130348e4a1ed38d8b8535f9a2f228f
+        pinned: branch-head
+        path: docs/
+  omnipack-consent:
+    package: omnipack/consent
+    formerly:
+      - omnibase/consent
+    repository: glitchr-omnisense/omnipack-consent
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 701fe1146c5cb98c87dcc09f3cc3d86a8a731743
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: d1a892d2c423012508f5ca44156cd4b8961cb11a
+        pinned: tag
+        path: docs/
+  omnipack-consulting:
+    package: omnipack/consulting
+    formerly:
+      - omnibase/consulting
+    repository: glitchr-omnisense/omnipack-consulting
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 393e4766d6910cbfa32d85aa3b800953f6ac956d
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: e3814462f0736753dda845db6504b03a8a6a9982
+        pinned: tag
+        path: docs/
+  omnipack-docs:
+    package: omnipack/docs
+    formerly:
+      - omnibase/docs
+    repository: glitchr-omnisense/omnipack-docs
+    default: 3.x
+    versions:
+      3.x:
+        branch: '2.0'
+        ref: 700306046c63897d1b9ed76ad5633cb0d651c320
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - '2.0'
+      2.x:
+        ref: bc72d4652fe0b638ea2fddb937d9cddd5a9c606f
+        pinned: tag
+        path: docs/
+  omnipack-drive:
+    package: omnipack/drive
+    formerly:
+      - omnibase/drive
+    repository: glitchr-omnisense/omnipack-drive
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 84aeeb3936bf733b550818a34416b08f6209d25e
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 70754a52d276bf2fd9175a2699c805e904753da5
+        pinned: tag
+        path: docs/
+  omnipack-estate:
+    package: omnipack/estate
+    formerly:
+      - omnibase/estate
+    repository: glitchr-omnisense/omnipack-estate
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 836477900ff9719339d275e8e539740ce0f2332e
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: af83a76148d08146d4b498721aa1a45ed93098e9
+        pinned: tag
+        path: docs/
+  omnipack-faq:
+    package: omnipack/faq
+    formerly:
+      - omnibase/faq
+    repository: glitchr-omnisense/omnipack-faq
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: e9c4a0386bc2c046002d8fb67cbabdb8a44d970c
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: ee2a9814702c833230ff102acffa372a5a7c054e
+        pinned: tag
+        path: docs/
+  omnipack-forge:
+    package: omnipack/forge
+    formerly:
+      - omnibase/forge
+    repository: glitchr-omnisense/omnipack-forge
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 9aa65b6911a5016ead990e57b5a2f7d73a7d78b7
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: dfd3d96226421c9859578224a86e2b095970e18b
+        pinned: tag
+        path: docs/
+  omnipack-forum:
+    package: omnipack/forum
+    formerly:
+      - omnibase/forum
+    repository: glitchr-omnisense/omnipack-forum
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 76764e389991fb8d0592c9f9c1da9bd1dee3d7b5
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: e7fb2a3bccb9b61fbd2f85ad9216860307a0914f
+        pinned: tag
+        path: docs/
+  omnipack-gallery:
+    package: omnipack/gallery
+    formerly:
+      - omnibase/gallery
+    repository: glitchr-omnisense/omnipack-gallery
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 5ec266116efec2d1e9419ddf1f77a8ff0006b105
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: d1ee0ddb3e64d710284c7c7e772915454d0a6497
+        pinned: tag
+        path: docs/
+  omnipack-health:
+    package: omnipack/health
+    formerly:
+      - omnibase/health
+    repository: glitchr-omnisense/omnipack-health
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 8a672b56ddf98b58dde19db0cda1e3788d4a35f7
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 6ef5c9f0ef79abd92c2175087b81a62c5869f70b
+        pinned: tag
+        path: docs/
+  omnipack-ledger:
+    package: omnipack/ledger
+    formerly:
+      - omnibase/ledger
+    repository: glitchr-omnisense/omnipack-ledger
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: e63c9681094b1ed771cf2e737694fe8246dea02e
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 1af1628305e845933927b881790b15af1dd7fe69
+        pinned: tag
+        path: docs/
+  omnipack-legal:
+    package: omnipack/legal
+    formerly:
+      - omnibase/legal
+    repository: glitchr-omnisense/omnipack-legal
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 3eb2c9e19b26871aa522c03c3fe02ac99d6bfb22
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: e77c6f8d00eea59f20c8fdee925ed4a0aef76132
+        pinned: tag
+        path: docs/
+  omnipack-mailbox:
+    package: omnipack/mailbox
+    formerly:
+      - omnibase/mailbox
+    repository: glitchr-omnisense/omnipack-mailbox
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 7b3bd58627e14dca1c668086ebc205e25f35b696
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: e6283c4b8e8ee7bcb1ad2feabd1063a3d0506d8d
+        pinned: tag
+        path: docs/
+  omnipack-marketplace:
+    package: omnipack/marketplace
+    formerly:
+      - omnibase/marketplace
+    repository: glitchr-omnisense/omnipack-marketplace
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: e5e3ce75af03092b63bac7a0dad1ed1c369f4ad4
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: a9abaa31b551fde3cf86cf8e370e57c245e78610
+        pinned: tag
+        path: docs/
+  omnipack-music:
+    package: omnipack/music
+    formerly:
+      - omnibase/music
+    repository: glitchr-omnisense/omnipack-music
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 845ca00c68afacd5b93294ca507e78dbf9c00740
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: cc09e2d73ca0bbef978edb9d813c8d2600f5f8d9
+        pinned: tag
+        path: docs/
+  omnipack-newsletter:
+    package: omnipack/newsletter
+    formerly:
+      - omnibase/newsletter
+    repository: glitchr-omnisense/omnipack-newsletter
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 9689037110939295494e9d561adba499ce2675a2
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 094817ab870488630d8778da25abcf3123baf731
+        pinned: tag
+        path: docs/
+  omnipack-office:
+    package: omnipack/office
+    formerly:
+      - omnibase/office
+    repository: glitchr-omnisense/omnipack-office
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 3a09c1caa3c6194898b0d45cdacfec91439f2a92
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: a7bcbaa23fc34dc6d99e6ae82bf39ea1c083a475
+        pinned: tag
+        path: docs/
+  omnipack-press:
+    package: omnipack/press
+    formerly:
+      - omnibase/press
+    repository: glitchr-omnisense/omnipack-press
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 316d9c6dca83ff8357955b99bb717746d9e99e12
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: cdd4e2baa9c1c107ea2f2d05db3c28c5e3617cab
+        pinned: tag
+        path: docs/
+  omnipack-restaurant:
+    package: omnipack/restaurant
+    formerly:
+      - omnibase/restaurant
+    repository: glitchr-omnisense/omnipack-restaurant
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: c2edfcf73c6e6fb25e80f3e687b4dd90cd1985fc
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 633398a032217f913c83f1488b388a083639faaf
+        pinned: tag
+        path: docs/
+  omnipack-scholar:
+    package: omnipack/scholar
+    formerly:
+      - omnibase/scholar
+    repository: glitchr-omnisense/omnipack-scholar
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: bb003e541645e347e91a1f97536635fa6ae69af1
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 742dd32344ee6ca6212d40ef71e0deb4bdb0c105
+        pinned: tag
+        path: docs/
+  omnipack-social:
+    package: omnipack/social
+    formerly:
+      - omnibase/social
+    repository: glitchr-omnisense/omnipack-social
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 1d2889d63227dc1f7b2bdb9aca027c5a0beb388b
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 9b83493149f8d0f5e2b74b3035f5028b1e41fa71
+        pinned: tag
+        path: docs/
+  omnipack-video:
+    package: omnipack/video
+    formerly:
+      - omnibase/video
+    repository: glitchr-omnisense/omnipack-video
+    default: 2.x
+    versions:
+      2.x:
+        branch: main
+        ref: 74c9facc65feaeeedd89c1498f74b135b6cb7905
+        pinned: branch-head
+        path: docs/
+        formerly:
+          - main
+      1.x:
+        ref: 33b3f263714ecd9482ee77956f483a5a2d56480e
+        pinned: tag
+        path: docs/
   omniplay:
     package: omnisense/omniplay
     repository: glitchr-omnisense/omniplay
@@ -2813,6 +2891,16 @@ packages:
       1.x:
         branch: 1.x
         ref: e1b0a819480cae7cc5dfa8a198ccc1a18ab40961
+        pinned: branch-head
+        path: docs/
+  omnistate-france:
+    package: omnistate/france
+    repository: glitchr-omnisense/omnistate-france
+    default: 1.x
+    versions:
+      1.x:
+        branch: 1.x
+        ref: 847a0065720c9fd583f79695cbfc4054446f9743
         pinned: branch-head
         path: docs/
   omnistate-iana:
