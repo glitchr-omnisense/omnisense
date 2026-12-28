@@ -8,7 +8,10 @@ api_platform:
         jsonopenapi: ['application/vnd.openapi+json']
         html: ['text/html']
     defaults:
-        stateless: true
+        # API Platform's operations are reserved to the super-administrator (tests/Functional/ApiResourcesAccessTest.php),
+        # whose account is read from the session of the site's pages.
+        stateless: false
+        security: "is_granted('ROLE_SUPERADMIN')"
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
         normalization_context:
