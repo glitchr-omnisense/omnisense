@@ -54,16 +54,6 @@ security:
                 login_path:        /login
                 failure_path:      /login
                 use_forward:       false
-            webauthn:
-                user_provider: users
-                authentication:
-                    routes:
-                        options_path: /login/passkey/options
-                        result_path:  /login/passkey
-                registration:
-                    routes:
-                        options_path: /settings/passkeys/register/options
-                        result_path:  /settings/passkeys/register
             logout:
                 path: security_logoutRequest
                 target: security_logout

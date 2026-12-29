@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9bcaa86638278024cdb0529f6612ccdf",
+    "content-hash": "e4100968cfdb9e1c52ba53e779b03e7f",
     "packages": [
         {
             "name": "api-platform/doctrine-common",
@@ -5590,16 +5590,16 @@
         },
         {
             "name": "nette/utils",
-            "version": "v4.1.6",
+            "version": "v4.1.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01"
+                "reference": "08d394957db169a7295fcd455f63af200721610d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/6bf24518accf32cf845bca305e0b92078700fd01",
-                "reference": "6bf24518accf32cf845bca305e0b92078700fd01",
+                "url": "https://api.github.com/repos/nette/utils/zipball/08d394957db169a7295fcd455f63af200721610d",
+                "reference": "08d394957db169a7295fcd455f63af200721610d",
                 "shasum": ""
             },
             "require": {
@@ -5649,36 +5649,29 @@
                 {
                     "name": "David Grudl",
                     "homepage": "https://davidgrudl.com"
-                },
-                {
-                    "name": "Nette Community",
-                    "homepage": "https://nette.org/contributors"
                 }
             ],
-            "description": "🛠  Nette Utils: lightweight utilities for string & array manipulation, image handling, safe JSON encoding/decoding, validation, slug or strong password generating etc.",
-            "homepage": "https://nette.org",
+            "description": "🛠 Nette Utils: small, well-tested helpers you would otherwise write yourself. Strings and arrays with UTF-8 in mind, safe JSON, images, validators, the file system and more.",
+            "homepage": "https://doc.nette.org/utils",
             "keywords": [
-                "array",
-                "core",
-                "datetime",
+                "arrays",
+                "filesystem",
+                "helpers",
                 "images",
                 "json",
                 "nette",
-                "paginator",
-                "password",
-                "slugify",
-                "string",
-                "unicode",
+                "slug",
+                "strings",
                 "utf-8",
-                "utility",
+                "utilities",
                 "validation"
             ],
             "support": {
                 "issues": "https://github.com/nette/utils/issues",
-                "source": "https://github.com/nette/utils/tree/v4.1.6"
+                "source": "https://github.com/nette/utils/tree/v4.1.7"
             },
-            "time": "2026-10-20T17:07:56+00:00",
-            "published-time": "2026-10-20T17:48:30+00:00"
+            "time": "2026-12-26T19:58:23+00:00",
+            "published-time": "2026-12-26T20:01:47+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -5929,16 +5922,16 @@
         },
         {
             "name": "omnibridge/symfony",
-            "version": "v3.5.2",
+            "version": "v3.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/glitchr-omnisense/omnibridge-symfony.git",
-                "reference": "c56c3e503784c4dfda18dac86e77813ee398e328"
+                "reference": "d8ad5ee6681c522ea8e27211c9c30c4ec0b00fdc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/glitchr-omnisense/omnibridge-symfony/zipball/c56c3e503784c4dfda18dac86e77813ee398e328",
-                "reference": "c56c3e503784c4dfda18dac86e77813ee398e328",
+                "url": "https://api.github.com/repos/glitchr-omnisense/omnibridge-symfony/zipball/d8ad5ee6681c522ea8e27211c9c30c4ec0b00fdc",
+                "reference": "d8ad5ee6681c522ea8e27211c9c30c4ec0b00fdc",
                 "shasum": ""
             },
             "require": {
@@ -5998,7 +5991,8 @@
                 "symfony/http-client": "^6.4|^7.0|^8.0",
                 "symfony/lock": "^7.0|^8.0",
                 "symfony/rate-limiter": "^7.0|^8.0",
-                "symfony/translation": "^6.0|^7.0|^8.0"
+                "symfony/translation": "^6.0|^7.0|^8.0",
+                "web-auth/webauthn-symfony-bundle": "^5.4"
             },
             "suggest": {
                 "doctrine/doctrine-bundle": "Doctrine's entity manager and connection as Symfony services, for omnibridge/doctrine (the persistence on Doctrine) and the packages written on DoctrineBundle (omnibase/admin's EasyAdmin, API Platform's doctrine-orm)",
@@ -6016,7 +6010,8 @@
                 "symfony/asset": "RouterUrls::asset() through the application's asset packages (assets.packages); without it, the path as it is",
                 "symfony/doctrine-bridge": "The security provider `entity:` and the form type EntityType on Doctrine, for omnibridge/doctrine; on omnibridge/eloquent, the users' provider is Base\\Repository\\Users",
                 "symfony/monolog-bundle": "Monolog's handlers and channels, MonologBundle registered by the application (^3.8|^4.0): omnibase's services log through psr/log's LoggerInterface, whatever answers it, and none needs MonologBundle's services with omnisense/omnibase 5.0 (SpamChecker makes monolog.http_client's client itself where it is not there); with it, the demo environment's messages go to the channel `demo`",
-                "symfony/rate-limiter": "the rate limiter bound to omnisense/contracts' RateLimiterInterface: a provider policy's limits counted by Symfony's rate limiter, each a fixed window over the application's storage (a CacheStorage on a shared pool: every process counts together), with omnisense/contracts; symfony/lock keeps two processes from counting one window at once"
+                "symfony/rate-limiter": "the rate limiter bound to omnisense/contracts' RateLimiterInterface: a provider policy's limits counted by Symfony's rate limiter, each a fixed window over the application's storage (a CacheStorage on a shared pool: every process counts together), with omnisense/contracts; symfony/lock keeps two processes from counting one window at once",
+                "web-auth/webauthn-symfony-bundle": "omnibase's passkeys on omnibase's own sign-in: signing in with one and adding one in the settings, served by this package on its helpers (^5.4), with no `webauthn:` in the site's firewall and no profile in its webauthn.yaml"
             },
             "type": "library",
             "extra": {
@@ -6048,10 +6043,10 @@
             ],
             "support": {
                 "issues": "https://github.com/glitchr-omnisense/omnibridge-symfony/issues",
-                "source": "https://github.com/glitchr-omnisense/omnibridge-symfony/tree/v3.5.2"
+                "source": "https://github.com/glitchr-omnisense/omnibridge-symfony/tree/v3.6.0"
             },
-            "time": "2026-12-26T20:26:59+00:00",
-            "published-time": "2026-12-26T20:29:41+00:00"
+            "time": "2026-12-29T07:42:30+00:00",
+            "published-time": "2026-12-29T08:03:32+00:00"
         },
         {
             "name": "omnibridge/twig",
@@ -6325,16 +6320,16 @@
         },
         {
             "name": "omnisense/omnibase",
-            "version": "v7.5.3",
+            "version": "v7.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/glitchr-omnisense/omnibase.git",
-                "reference": "1e3d5be449aa6235949c2dd6ac0d0293649ddde0"
+                "reference": "f533984ff000f91905dfe24dbf52e6a590811f35"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/glitchr-omnisense/omnibase/zipball/1e3d5be449aa6235949c2dd6ac0d0293649ddde0",
-                "reference": "1e3d5be449aa6235949c2dd6ac0d0293649ddde0",
+                "url": "https://api.github.com/repos/glitchr-omnisense/omnibase/zipball/f533984ff000f91905dfe24dbf52e6a590811f35",
+                "reference": "f533984ff000f91905dfe24dbf52e6a590811f35",
                 "shasum": ""
             },
             "require": {
@@ -6482,7 +6477,7 @@
                 "twig/intl-extra": "Twig's format_date(), format_number()... in a Twig application's templates; omnibase's |datetime and |format_currency no longer need it (Base\\View\\Dates, Money) (^3.0)",
                 "twig/twig": "Twig as the application's view engine (since step F4 of the plan \"omnibase agnostic\": the view engine is the application's choice). Installed, omnibase's Twig layer is registered - its environment, loader, variables and the extensions of src/Twig (|thumbnail, |wysiwyg, render_locale()...), thin wrappers over the neutral helpers Base\\View\\*, which need no Twig and serve Blade and React as well -, and the core's templates (@Base/...) can be rendered; without it nothing of src/Twig is registered or loaded (^3.0)",
                 "web-auth/webauthn-lib": "Passkeys: the userPasskey columns and Base\\Repository\\User\\PasskeyRepository's records (^5.3)",
-                "web-auth/webauthn-symfony-bundle": "Passkeys: Base\\Repository\\User\\PasskeyRepository and Base\\Security\\WebauthnUserEntityRepository are its credential and user repositories (^5.3)"
+                "web-auth/webauthn-symfony-bundle": "Passkeys: Base\\Repository\\User\\PasskeyRepository and Base\\Security\\WebauthnUserEntityRepository are its credential and user repositories; signing in with a passkey and adding one, served by omnibridge/symfony on its helpers, with nothing to configure (^5.4)"
             },
             "type": "library",
             "extra": {
@@ -6566,7 +6561,7 @@
                 "forms",
                 "omnibase"
             ],
-            "time": "2026-12-28T03:56:58+00:00"
+            "time": "2026-12-29T08:01:58+00:00"
         },
         {
             "name": "omnisense/omnibridge",
